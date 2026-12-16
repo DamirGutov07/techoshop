@@ -1,0 +1,3477 @@
+/*
+Theme Name: TechnoShop
+Theme URI: http://ваш-сайт.ru
+Description: Дочерняя тема для интернет-магазина электроники TechnoShop, созданная на базе Best Shop.
+Author: Дамир Гутов
+Author URI: http://ваш-сайт.ru
+Template: best-shop
+Version: 1.0.4
+Text Domain: technoshop
+*/
+
+/* =========================================
+   1. БАЗОВЫЕ СТИЛИ ТЕМЫ (Наследование)
+   ========================================= */
+.custom_product_widget .woocommerce-ordering { display: none; }
+.custom_product_widget .woocommerce-result-count { font-size: 0.9em; margin-bottom: 10px; margin-top: 0.5em; font-style: italic; }
+.custom_product_widget .woocommerce nav.woocommerce-pagination .page-numbers li, .custom_product_widget .woocommerce nav.woocommerce-pagination .page-numbers li a, .custom_product_widget .woocommerce nav.woocommerce-pagination .page-numbers li span.page-numbers { line-height: 10px; height: 25px; width: 25px; border: initial; font-size: 14px; }
+.custom_product_widget .woocommerce a.added_to_cart { padding-top: .0em; padding-bottom: 10px; }
+.custom_product_widget li, .woocommerce ul.products li { transition: transform .9s; }
+.custom_product_widget li:hover, .woocommerce ul.products li:hover { -ms-transform: scale(1.04); -webkit-transform: scale(1.04); transform: scale(1.04); }
+.hover-area .yith-wcwl-wishlistexistsbrowse { display: none; }
+.page .entry-content li a, .page .comments-list .comment-meta-data a { text-decoration: underline; }
+.comment-content a { text-decoration: underline; }
+#secondary .widget a, #primary .page .entry-content table a { color: var(--glb-primary-color); }
+#secondary .widget a:hover, #primary .page .entry-content table a:hover { color: var(--glb-secondary-color); }
+#primary .page .entry-content table a { text-decoration: underline; }
+.page .entry-content li a, .page .comments-list .comment-meta-data a, .comments-area .comment-respond a, .post .entry-content a { text-decoration: underline; }
+body, button, input, select, textarea, .woocommerce-Price-currencySymbol, .amount-cart {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+h1, h2, h3, h4, h5, h6,
+.site-title,
+.technoshop-filters-title,
+.technoshop-slide-title {
+    font-family: "Jost", "Inter", sans-serif !important;
+}
+#masthead { box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15); }
+.woocommerce-bar { padding-top: 8px !important; padding-bottom: 8px !important; }
+.site-header .top-bar-menu .right-menu ul li a:hover, .site-header .top-bar-menu .right-menu ul li a:focus, .site-header .top-bar-menu .left-menu ul li a:hover, .site-header .top-bar-menu .left-menu ul li a:focus, .breadcrumb-wrapper #crumbs a:hover, .breadcrumb-wrapper #crumbs a:focus, .site-branding .site-title a:hover, .site-branding .site-title a:focus, .site-main .entry-content ul li a:hover, .site-main .entry-content ul li a:focus { color: var(--gbl-secondary-color); }
+.woocommerce-bar .container { display: flex; justify-content: space-between !important; }
+.categories-menu-first {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 9px 18px !important;
+    border: 2px solid #e60000 !important;
+    border-radius: 6px !important;
+    color: #111827 !important;background-color: #ffffff !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    transition: background-color 0.2s ease, color 0.2s ease !important;
+}
+.categories-menu-first:hover {
+    background-color: #fff5f5 !important;
+    color: #e60000 !important;
+}
+.categories-menu-first svg {
+    display: none !important;
+}
+.categories-menu-first::before {
+    content: "" !important;
+    width: 18px !important;
+    height: 18px !important;
+    flex: 0 0 18px !important;
+    background-image: url("assets/categories-icon.png") !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    display: inline-block !important;
+}
+.container .footer-newsletter-section .technoshopthemes-email-newsletter-wrapper { background: transparent; color: #ffffff; padding-top: 25px; padding-bottom: 25px; }
+section.newsletter-section .dt-newsletter-wrapper { -webkit-box-pack: justify; -ms-flex-pack: justify; -webkit-justify-content: space-between; -moz-justify-content: space-between; justify-content: space-between; -webkit-flex-wrap: wrap; -moz-flex-wrap: wrap; -ms-flex-wrap: wrap; flex-wrap: wrap; background-color: transparent; margin: 0; border-radius: 0px; }
+section.newsletter-section .dt-newsletter-wrapper .technoshopthemes-email-newsletter-wrapper .text-holder span, section.newsletter-section .dt-newsletter-wrapper .technoshopthemes-email-newsletter-wrapper > form > label .text { color: var(--footer-text-color); }
+.site-footer .footer-bottom .container.footer-info { border-top: 0px !important; }
+
+/* Прелоадер */
+.preloader-center { display: flex; text-align: center; justify-content: center; align-items: center; min-height: 100vh; background-color: var(--glb-primary-color); position: fixed; left: 0; right: 0; top: 0; height: 100%; z-index: 9999; }
+.preloader-ring { position: absolute; width: 200px; height: 200px; border-radius: 50%; animation: preloader-ring 2s linear infinite; }
+.preloader-ring:before { position: absolute; content: ''; left: 0; top: 0; height: 100%; width: 100%; border-radius: 50%; box-shadow: 0 0 5px rgba(255, 255, 255, .3); }
+.preloader-center span { color: #8e8c8c; font-size: 20px; text-transform: uppercase; letter-spacing: 1px; line-height: 200px; animation: text 3s ease-in-out infinite; }
+@keyframes preloader-ring { 0% { transform: rotate(0deg); box-shadow: 1px 5px 2px #e65c00; } 50% { transform: rotate(180deg); box-shadow: 1px 5px 2px #18b201; } 100% { transform: rotate(360deg); box-shadow: 1px 5px 2px #0456c8; } }
+@keyframes text { 50% { color: black; } }
+
+
+/* =========================================
+   2. КАТАЛОГ И СТАНДАРТНЫЕ КАРТОЧКИ
+   ========================================= */
+.woocommerce ul.products {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+    align-items: stretch !important;
+}
+.woocommerce ul.products::before,
+.woocommerce ul.products::after {
+    display: none !important;
+}
+@media (max-width: 1199px) {
+    .woocommerce ul.products {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+}
+@media (max-width: 767px) {
+    .woocommerce ul.products {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+    }
+}
+ul.products li.product,
+.woocommerce ul.products li.product {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    float: none !important;
+    background-color: #ffffff !important;
+    border: 1px solid #e6e6e6 !important;
+    border-radius: 8px !important;
+    padding: 16px !important;
+    box-sizing: border-box !important;
+    box-shadow: none !important;
+    transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease !important;
+}
+ul.products li.product a img,
+.woocommerce ul.products li.product a img {
+    height: 200px !important;
+    width: 100% !important;
+    object-fit: contain !important;
+    display: block !important;
+    margin: 0 auto 15px auto !important;
+}
+ul.products li.product .woocommerce-loop-product__title { font-size: 14px !important; line-height: 1.4; height: 60px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; margin-bottom: 10px !important; }
+ul.products li.product .price { display: block; margin-top: 0 !important; margin-bottom: 12px !important; font-weight: bold; color: #333; }
+ul.products li.product .custom-cart-btn { width: 100%; margin-top: auto !important; }
+ul.products li.product .button {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    background-color: #e60000 !important;
+    color: #ffffff !important;
+    padding: 10px 16px !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    line-height: 1.2 !important;
+    min-height: 42px !important;
+    box-sizing: border-box !important;
+    border: none !important;
+    margin: 0 !important;
+    transition: background-color 0.25s ease !important;
+}
+ul.products li.product .button:hover {
+    background-color: #b30000 !important;
+    color: #ffffff !important;
+}
+ul.products li.product:hover {
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12) !important;
+    border-color: #d0d0d0 !important;
+    transform: translateY(-3px) !important;
+}
+
+
+/* =========================================
+   3. ХЛЕБНЫЕ КРОШКИ И ЗАГОЛОВОК ГЛАВНОЙ
+   ========================================= */
+body.home .breadcrumb-wrapper,
+body.home .entry-header { display: none !important; }
+.breadcrumb-wrapper a { color: #666; text-decoration: none; transition: color 0.3s; }
+.breadcrumb-wrapper a:hover { color: #e60000; }
+.breadcrumb-wrapper .separator svg { display: none !important; }
+.breadcrumb-wrapper .separator::after { content: "/"; color: #999; font-size: 14px; margin: 0 0px; font-weight: normal; display: inline-block; vertical-align: middle; }
+
+
+/* =========================================
+   4. ГЛАВНАЯ СТРАНИЦА (Блочный редактор)
+   ========================================= */
+/* Заголовки */
+.wp-block-woocommerce-product-collection .wp-block-post-title,
+.wp-block-woocommerce-product-collection .wc-block-components-product-title,
+.wp-block-woocommerce-product-collection .wc-block-components-product-title a {
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    height: 60px !important;
+    margin-bottom: 10px !important;
+    overflow: hidden !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;
+    -webkit-box-orient: vertical !important;
+    text-decoration: none !important;
+    color: #222 !important;
+    text-align: left !important;
+}
+
+/* Картинки */
+.wp-block-woocommerce-product-collection img {
+    height: 180px !important;
+    width: 100% !important;
+    object-fit: contain !important;
+    margin-bottom: 15px !important;
+}
+
+/* Карточки товаров в блочном редакторе */
+.wp-block-woocommerce-product-collection .wc-block-product {
+    background-color: #ffffff !important;
+    border: 1px solid #e6e6e6 !important;
+    border-radius: 8px !important;
+    padding: 16px !important;
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
+    transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease !important;
+}
+.wp-block-woocommerce-product-collection .wc-block-product:hover {
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12) !important;
+    border-color: #d0d0d0 !important;
+    transform: translateY(-3px) !important;
+}
+
+/* Кнопки */
+.wp-block-woocommerce-product-collection .wp-block-button {
+    width: 100% !important;
+    margin: auto 0 0 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    display: block !important;
+}
+.wp-block-woocommerce-product-collection .wp-block-button__link,
+.wp-block-woocommerce-product-collection .wc-block-components-product-button__button {
+    width: 100% !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background-color: #e60000 !important;
+    color: #fff !important;
+    text-align: center !important;
+    padding: 10px 16px !important;
+    min-height: 42px !important;
+    box-sizing: border-box !important;
+    border-radius: 6px !important;
+    text-decoration: none !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    line-height: 1.2 !important;
+    border: none !important;
+    cursor: pointer !important;
+    transition: background-color 0.25s ease !important;
+}
+.wp-block-woocommerce-product-collection .wp-block-button__link:hover,
+.wp-block-woocommerce-product-collection .wc-block-components-product-button__button:hover {
+    background-color: #b30000 !important;
+    color: #fff !important;
+}
+
+/* Контроллер количества и кнопка "Корзина →" после добавления */
+.wp-block-woocommerce-product-collection .wp-block-button__link.technoshop-hidden-btn,
+.wp-block-woocommerce-product-collection .wc-block-components-product-button__button.technoshop-hidden-btn,
+.wp-block-woocommerce-product-collection .technoshop-in-cart .wc-block-components-product-button__button,
+.woocommerce ul.products li.product .button.technoshop-hidden-btn,
+.woocommerce ul.products li.product .custom-cart-btn.technoshop-in-cart .button,
+.custom-cart-btn .button.technoshop-hidden-btn,
+.technoshop-hidden-btn,
+.wc-block-components-product-button .added_to_cart,
+.wc-block-components-product-button > span[data-wp-bind--hidden],
+.custom-cart-btn .added_to_cart {
+    display: none !important;
+}
+.technoshop-cart-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    max-width: 100%;
+    min-height: 42px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+.technoshop-cart-controls.is-loading {
+    opacity: 0.65;
+    pointer-events: none;
+}
+.technoshop-qty-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 42px;
+    background-color: #f2f2f2;
+    border-radius: 8px;
+    padding: 0 2px;
+    box-sizing: border-box;
+    user-select: none;
+}
+.technoshop-qty-btn {
+    width: 24px;
+    min-width: 22px;
+    height: 34px;
+    flex: 0 0 auto;
+    border: none !important;
+    background: transparent !important;
+    color: #444444 !important;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 6px;
+    padding: 0 !important;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.technoshop-qty-btn:hover {
+    background-color: #e4e4e4 !important;
+    color: #111111 !important;
+}
+.technoshop-qty-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: #222222;
+    min-width: 14px;
+    text-align: center;
+}
+.technoshop-go-cart-btn {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex: 1.25 1 0;
+    min-width: 0;
+    height: 42px;
+    background-color: #ff4800 !important;
+    color: #ffffff !important;
+    border-radius: 8px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    padding: 0 8px !important;
+    box-sizing: border-box;
+    white-space: nowrap;
+    transition: background-color 0.2s ease !important;
+}
+.technoshop-go-cart-btn svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+.technoshop-go-cart-btn:hover {
+    background-color: #e03e00 !important;
+    color: #ffffff !important;
+}
+
+/* Логотип TechnoShop */
+.site-branding {
+    display: flex !important;
+    align-items: center !important;
+}
+.site-branding .custom-logo-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    line-height: 1 !important;
+}
+.site-branding .custom-logo,
+.technoshop-logo {
+    max-height: 52px !important;
+    width: auto !important;
+    max-width: 220px !important;
+    height: auto !important;
+    object-fit: contain !important;
+    display: block !important;
+}
+@media (max-width: 767px) {
+    .site-branding .custom-logo,
+    .technoshop-logo {
+        max-height: 40px !important;
+        max-width: 170px !important;
+    }
+}
+
+/* =========================================
+   7. РЕКЛАМНЫЙ СЛАЙДЕР НА ГЛАВНОЙ ([technoshop_slider])
+   ========================================= */
+.technoshop-slider {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+    margin: 0 0 28px 0;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+.technoshop-slider-track {
+    display: flex;
+    transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+    width: 100%;
+}
+.technoshop-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    min-height: 280px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 28px 60px;
+    color: #0b1f3a;
+    text-decoration: none !important;
+    position: relative;
+    overflow: hidden;
+}
+.technoshop-slide--image {
+    padding: 0;
+    min-height: 0;
+}
+.technoshop-slide--image img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+}
+/* Темы слайдов в стиле Ситилинка, но без новогодней тематики */
+.technoshop-slide--sky {
+    background: linear-gradient(115deg, #dff1ff 0%, #c6e6ff 55%, #eef7ff 100%);
+    color: #0a2540;
+}
+.technoshop-slide--dark {
+    background: linear-gradient(115deg, #0b1f3a 0%, #163b66 60%, #1d5b8c 100%);
+    color: #ffffff;
+}
+.technoshop-slide--warm {
+    background: linear-gradient(115deg, #fff1eb 0%, #ffe2d6 55%, #fff7f3 100%);
+    color: #1f2937;
+}
+.technoshop-slide--blue {
+    background: linear-gradient(115deg, #102a43 0%, #1e4e79 60%, #2b6cb0 100%);
+    color: #ffffff;
+}
+.technoshop-slide-content {
+    flex: 1 1 52%;
+    max-width: 560px;
+    z-index: 2;
+}
+.technoshop-slide-title {
+    color: inherit !important;
+    font-size: 30px !important;
+    line-height: 1.18 !important;
+    font-weight: 800 !important;
+    margin: 0 0 12px 0 !important;
+}
+.technoshop-slide-product-name {
+    font-size: 16px;
+    font-weight: 500;
+    opacity: 0.9;
+    margin-bottom: 8px;
+}
+.technoshop-slide-prices {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+.technoshop-slide-old-price {
+    font-size: 17px;
+    opacity: 0.65;
+    text-decoration: line-through;
+}
+.technoshop-slide-new-price {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+}
+.technoshop-slide-btn {
+    display: inline-block;
+    background-color: #ff4800 !important;
+    color: #ffffff !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    padding: 10px 20px !important;
+    border-radius: 8px !important;
+    text-decoration: none !important;
+    transition: transform 0.2s ease, background-color 0.2s ease !important;
+}
+.technoshop-slide:hover .technoshop-slide-btn {
+    background-color: #e03e00 !important;
+    transform: translateY(-1px);
+}
+.technoshop-slide-visual {
+    flex: 0 0 44%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    position: relative;
+    z-index: 2;
+}
+.technoshop-slide-tag {
+    background: linear-gradient(135deg, #ff7a2f 0%, #e04d00 100%);
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 800;
+    padding: 14px 22px;
+    border-radius: 14px;
+    box-shadow: 0 10px 24px rgba(224, 77, 0, 0.35);
+    transform: rotate(-6deg);
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    white-space: nowrap;
+}
+.technoshop-slide-tag-small {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.technoshop-slide-tag--hit {
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+.technoshop-slide-img-wrap {
+    width: 240px;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.72);
+    border-radius: 18px;
+    padding: 14px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    backdrop-filter: blur(6px);
+}
+.technoshop-slide-product-img {
+    max-width: 100% !important;
+    max-height: 100% !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain !important;
+    display: block !important;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.14));
+}
+.technoshop-slider-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 38px;
+    border-radius: 50% !important;
+    border: none !important;
+    background: rgba(0, 0, 0, 0.35) !important;
+    color: #ffffff !important;
+    font-size: 18px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 5;
+    padding: 0 !important;
+    transition: background-color 0.2s ease;
+}
+.technoshop-slider-nav:hover {
+    background: rgba(0, 0, 0, 0.65) !important;
+}
+.technoshop-slider-prev { left: 14px; }
+.technoshop-slider-next { right: 14px; }
+.technoshop-slider-dots {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 5;
+}
+.technoshop-slider-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50% !important;
+    border: none !important;
+    padding: 0 !important;
+    background: rgba(255, 255, 255, 0.45) !important;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.technoshop-slider-dot.is-active {
+    background: #ffffff !important;
+    transform: scale(1.2);
+}
+@media (max-width: 767px) {
+    .technoshop-slide {
+        flex-direction: column;
+        text-align: center;
+        min-height: 220px;
+        padding: 24px 20px 36px;
+    }
+    .technoshop-slide-prices {
+        justify-content: center;
+    }
+    .technoshop-slide-title {
+        font-size: 22px !important;
+    }
+    .technoshop-slide-visual {
+        justify-content: center;
+        width: 100%;
+    }
+    .technoshop-slide-img-wrap {
+        width: 180px;
+        height: 150px;
+    }
+    .technoshop-slide-tag {
+        font-size: 22px;
+        padding: 10px 14px;
+    }
+    .technoshop-slide--image img {
+        height: 200px;
+    }
+}
+
+/* =========================================
+   8. ШАПКА: УБРАТЬ ЛУПУ, МИНИ-КОРЗИНУ И ЗАМЕНИТЬ ИКОНКИ
+   ========================================= */
+.site-header .header-search,
+.header-cart .site-header-cart,
+.header-cart-block .site-header-cart {
+    display: none !important;
+}
+
+.header-my-account .header-login a,
+.header-cart a.cart-contents {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    position: relative !important;
+}
+
+.header-my-account .header-login a svg,
+.header-cart a.cart-contents svg {
+    display: none !important;
+}
+
+.header-my-account .header-login a::before {
+    content: "" !important;
+    width: 22px !important;
+    height: 22px !important;
+    display: inline-block !important;
+    background-image: url("assets/account-icon.png") !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+}
+
+.header-cart a.cart-contents::before {
+    content: "" !important;
+    width: 24px !important;
+    height: 24px !important;
+    display: inline-block !important;
+    background-image: url("assets/cart-icon.png") !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+}
+
+/* Бейдж "Распродажа" */
+.wc-block-components-product-sale-badge {
+    background-color: #e60000 !important;
+    border: none !important;
+    border-radius: 4px !important;
+    padding: 0 !important;
+    position: absolute !important;
+    top: 15px !important;
+    right: 15px !important;
+    z-index: 10 !important;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15) !important;
+}
+.wc-block-components-product-sale-badge__text {
+    color: #ffffff !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    padding: 4px 10px !important;
+    display: block !important;
+    letter-spacing: 0.5px !important;
+}
+
+/* Блок с ценами */
+.wp-block-woocommerce-product-collection .wc-block-components-product-price,
+.wc-block-components-product-price {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    gap: 5px !important;
+    margin-top: 0 !important; 
+    margin-bottom: 14px !important;
+    font-weight: bold !important;
+    font-size: 16px !important;
+}
+.wc-block-components-product-price del,
+.wc-block-components-product-price ins {
+    display: inline-block !important;
+    margin: 0 5px !important;
+    font-size: 16px !important;
+}
+.wc-block-components-product-price del { color: #999 !important; font-weight: normal !important; }
+.wc-block-components-product-price ins { text-decoration: none !important; color: #e60000 !important; font-weight: 700 !important; }
+
+
+/* =========================================
+   5. КОРЗИНА И ОФОРМЛЕНИЕ ЗАКАЗА
+   ========================================= */
+/* Таблица корзины */
+.woocommerce-cart table.cart {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border: 1px solid #eee !important;
+}
+.woocommerce-cart table.cart thead th {
+    background-color: #f8f9fa !important;
+    color: #333 !important;
+    font-weight: 600 !important;
+    padding: 15px !important;
+    border-bottom: 2px solid #eee !important;
+}
+
+/* Убираем сайдбар и растягиваем корзину на всю ширину 
+body.woocommerce-cart #secondary {
+    display: none !important;
+}
+body.woocommerce-cart .site-main {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+}
+*/
+/* Блок Итого */
+.woocommerce-cart .cart-collaterals .cart_totals {
+    background: #fff !important;
+    border: 1px solid #eee !important;
+    border-radius: 8px !important;
+    padding: 20px !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05) !important;
+}
+
+/* Кнопки оформления */
+.woocommerce-cart .checkout-button,
+.woocommerce-checkout #place_order {
+    background-color: #e60000 !important;
+    color: #fff !important;
+    font-weight: 600 !important;
+    font-size: 16px !important;
+    border-radius: 6px !important;
+    padding: 15px 20px !important;
+    text-align: center !important;
+    transition: all 0.3s ease !important;
+    width: 100%;
+}
+.woocommerce-cart .checkout-button:hover,
+.woocommerce-checkout #place_order:hover {
+    background-color: #b30000 !important;
+    transform: translateY(-2px);
+}
+
+/* Форма оформления заказа */
+.woocommerce-checkout form.checkout #customer_details {
+    background: #fff !important;
+    padding: 25px !important;
+    border: 1px solid #eee !important;
+    border-radius: 8px !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05) !important;
+    margin-bottom: 20px;
+}
+.woocommerce-checkout form.checkout input.input-text,
+.woocommerce-checkout form.checkout select,
+.woocommerce-checkout form.checkout textarea {
+    padding: 12px !important;
+    border: 1px solid #ccc !important;
+    border-radius: 6px !important;
+    font-size: 15px !important;
+    background-color: #fafafa !important;
+}
+.woocommerce-checkout form.checkout input.input-text:focus,
+.woocommerce-checkout form.checkout select:focus,
+.woocommerce-checkout form.checkout textarea:focus {
+    border-color: #e60000 !important;
+    outline: none !important;
+    background-color: #fff !important;
+}
+/* Убираем подчеркивание у названий товаров на главной */
+.wp-block-woocommerce-product-collection a,
+.wc-block-components-product-title a,
+.wp-block-post-title a {
+    text-decoration: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+}
+
+/* Добавляем красивый эффект при наведении (цвет меняется на красный) */
+.wp-block-woocommerce-product-collection a:hover,
+.wc-block-components-product-title a:hover {
+    color: #e60000 !important;
+}
+
+/* =========================================
+   ЖЕСТКИЙ ФИКС ЦЕНЫ (В одну строку и по центру)
+   ========================================= */
+
+/* 1. Перебиваем выравнивание по правому краю от темы */
+.widget_price_filter .price_slider_amount {
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+}
+
+/* 2. Полностью прячем теги <br>, чтобы они не делали перенос */
+.widget_price_filter .price_slider_amount br {
+    display: none !important;
+}
+
+/* 3. Стилизуем сам текст цены */
+.widget_price_filter .price_slider_amount .price_label {
+    text-align: center !important;
+    font-size: 13px !important;
+    color: #333 !important;
+    font-weight: 600 !important;
+    margin: 0 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important; /* Запрещаем перенос строк */
+    display: block !important;
+    width: 100% !important;
+}
+
+/* 4. Убираем лишние отступы у внутренних спанов */
+.widget_price_filter .price_slider_amount .price_label span {
+    margin: 0 !important;
+    padding: 0 !important;
+    display: inline !important;
+}
+
+/* 5. Кнопка "Фильтрация" — на всю ширину и красная */
+.widget_price_filter .price_slider_amount .button {
+    width: 100% !important;
+    background-color: #e60000 !important;
+    color: #fff !important;
+    font-weight: 600 !important;
+    border-radius: 6px !important;
+    padding: 9px 0 !important;
+    border: none !important;
+    font-size: 14px !important;
+    margin: 0 !important;
+    cursor: pointer !important;
+    transition: background-color 0.2s ease !important;
+}
+.widget_price_filter .price_slider_amount .button:hover {
+    background-color: #b30000 !important;
+}
+
+/* =========================================
+   6. САЙДБАР ФИЛЬТРАЦИИ В КАТАЛОГЕ
+   ========================================= */
+#secondary.technoshop-filter-sidebar {
+    background-color: #ffffff !important;
+    border: 1px solid #e6e6e6 !important;
+    border-radius: 10px !important;
+    padding: 20px !important;
+    align-self: flex-start !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03) !important;
+}
+.technoshop-filters-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    margin-bottom: 18px !important;
+    padding-bottom: 14px !important;
+    border-bottom: 1px solid #f0f0f0 !important;
+}
+.technoshop-filters-title {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    color: #111827 !important;
+    margin: 0 !important;
+    line-height: 1.2 !important;
+}
+.technoshop-filters-reset {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: #ff4800 !important;
+    text-decoration: none !important;
+}
+.technoshop-filters-reset:hover {
+    text-decoration: underline !important;
+}
+#secondary.technoshop-filter-sidebar .widget {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 0 0 18px 0 !important;
+    margin: 0 0 18px 0 !important;
+    border-bottom: 1px solid #f0f0f0 !important;
+}
+#secondary.technoshop-filter-sidebar .widget:last-child {
+    border-bottom: none !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+}
+#secondary.technoshop-filter-sidebar .widget .widget-title,
+#secondary.technoshop-filter-sidebar .widget h2,
+#secondary.technoshop-filter-sidebar .widget h3 {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    color: #111827 !important;
+    margin: 0 0 12px 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    text-align: left !important;
+}
+#secondary.technoshop-filter-sidebar .widget .widget-title::first-letter,
+#secondary.technoshop-filter-sidebar .widget h2::first-letter,
+#secondary.technoshop-filter-sidebar .widget h3::first-letter {
+    text-transform: uppercase !important;
+}
+#secondary.technoshop-filter-sidebar select {
+    width: 100% !important;
+    padding: 9px 12px !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 6px !important;
+    font-size: 14px !important;
+    color: #1f2937 !important;
+    background-color: #ffffff !important;
+}
+#secondary.technoshop-filter-sidebar ul.woocommerce-widget-layered-nav-list {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+#secondary.technoshop-filter-sidebar ul.woocommerce-widget-layered-nav-list li.woocommerce-widget-layered-nav-list__item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin: 0 0 10px 0 !important;
+    padding: 0 !important;
+    border: none !important;
+}
+#secondary.technoshop-filter-sidebar ul.woocommerce-widget-layered-nav-list li.woocommerce-widget-layered-nav-list__item:last-child {
+    margin-bottom: 0 !important;
+}
+#secondary.technoshop-filter-sidebar ul.woocommerce-widget-layered-nav-list li.woocommerce-widget-layered-nav-list__item a {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    color: #1f2937 !important;
+    text-decoration: none !important;
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+    font-weight: 400 !important;
+}
+#secondary.technoshop-filter-sidebar ul.woocommerce-widget-layered-nav-list li.woocommerce-widget-layered-nav-list__item a::before {
+    content: "" !important;
+    width: 18px !important;
+    height: 18px !important;
+    flex: 0 0 18px !important;
+    border: 1.5px solid #d1d5db !important;
+    border-radius: 4px !important;
+    background-color: #ffffff !important;
+    display: inline-block !important;
+    box-sizing: border-box !important;
+    transition: border-color 0.15s ease, background-color 0.15s ease !important;
+}
+#secondary.technoshop-filter-sidebar ul.woocommerce-widget-layered-nav-list li.woocommerce-widget-layered-nav-list__item a:hover {
+    color: #111827 !important;
+}
+#secondary.technoshop-filter-sidebar ul.woocommerce-widget-layered-nav-list li.woocommerce-widget-layered-nav-list__item a:hover::before {
+    border-color: #ff4800 !important;
+}
+#secondary.technoshop-filter-sidebar ul.woocommerce-widget-layered-nav-list li.woocommerce-widget-layered-nav-list__item.chosen a::before {
+    background-color: #ff4800 !important;
+    border-color: #ff4800 !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3.5 8.5L6.5 11.5L12.5 5' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: 13px 13px !important;
+}
+#secondary.technoshop-filter-sidebar ul.woocommerce-widget-layered-nav-list li.woocommerce-widget-layered-nav-list__item .count {
+    font-size: 12px !important;
+    color: #9ca3af !important;
+    font-weight: 400 !important;
+}
+#secondary.technoshop-filter-sidebar .widget_price_filter .ui-slider {
+    height: 4px !important;
+    background: #e5e7eb !important;
+    border-radius: 4px !important;
+    border: none !important;
+    margin: 10px 8px 18px 8px !important;
+}
+#secondary.technoshop-filter-sidebar .widget_price_filter .ui-slider .ui-slider-range {
+    background: #ff4800 !important;
+}
+#secondary.technoshop-filter-sidebar .widget_price_filter .ui-slider .ui-slider-handle {
+    width: 16px !important;
+    height: 16px !important;
+    border-radius: 50% !important;
+    background: #ff4800 !important;
+    border: 2px solid #ffffff !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25) !important;
+    top: -6px !important;
+    margin-left: -8px !important;
+    cursor: pointer !important;
+}
+
+/* Поисковик в стиле маркетплейса */
+div.product-search-form {
+    background-color: #f5f5f5 !important;
+    border: 1px solid transparent !important;
+    border-radius: 14px !important;
+    padding: 4px 8px 4px 16px !important;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+div.product-search-form:focus-within {
+    background-color: #ffffff !important;
+    border-color: #d1d5db !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06) !important;
+}
+
+div.product-search-form form {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+}
+
+/* Поле ввода текста */
+.product-search-form input.header-search-input {
+    flex: 1 !important;
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    font-size: 14px !important;
+    color: #111827 !important;
+    height: 38px !important;
+    padding: 0 !important;
+}
+
+.product-search-form input.header-search-input::placeholder {
+    color: #9ca3af !important;
+}
+
+/* Скрываем выпадающий список категорий, чтобы строка была как на примере */
+.product-search-form select.header-search-select {
+    display: none !important;
+}
+
+/* Кнопка лупы справа */
+.product-search-form button.header-search-button {
+    background: transparent !important;
+    border: none !important;
+    border-left: 1px solid #e5e7eb !important;
+    border-radius: 0 !important;
+    padding: 0 10px 0 14px !important;
+    height: 24px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    color: #9ca3af !important;
+    box-shadow: none !important;
+}
+
+.product-search-form button.header-search-button svg,
+.product-search-form button.header-search-button svg path {
+    fill: currentColor !important;
+    width: 18px !important;
+    height: 18px !important;
+}
+
+.product-search-form button.header-search-button:hover {
+    color: #e60000 !important;
+    background: transparent !important;
+}
+
+/* Поисковик в стиле маркетплейса */
+div.product-search-form {
+    background-color: #f5f5f5 !important;
+    border: 1px solid transparent !important;
+    border-radius: 14px !important;
+    height: 46px !important;
+    padding: 0 6px 0 18px !important;
+    display: flex !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+div.product-search-form:focus-within {
+    background-color: #ffffff !important;
+    border-color: #d1d5db !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06) !important;
+}
+
+div.product-search-form form {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+}
+
+/* Поле ввода строго по центру */
+.product-search-form input.header-search-input {
+    flex: 1 !important;
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    font-size: 14px !important;
+    color: #111827 !important;
+    height: 100% !important;
+    line-height: 44px !important;
+    margin: 0 !important;
+    padding: 0 12px 0 0 !important;
+}
+
+.product-search-form input.header-search-input::placeholder {
+    color: #9ca3af !important;
+}
+
+/* Скрываем выпадающий список категорий */
+.product-search-form select.header-search-select {
+    display: none !important;
+}
+
+/* Кнопка лупы справа с перегородкой на всю высоту */
+.product-search-form button.header-search-button {
+    position: static !important;
+    background: transparent !important;
+    border: none !important;
+    border-left: 1px solid #e5e7eb !important;
+    border-radius: 0 !important;
+    padding: 0 14px !important;
+    margin: 0 !important;
+    height: 100% !important;
+    width: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+}
+
+.product-search-form button.header-search-button svg {
+    display: none !important;
+}
+
+/* Вставляем вашу лупу через inline SVG */
+.product-search-form button.header-search-button::before {
+    content: "" !important;
+    width: 20px !important;
+    height: 20px !important;
+    display: block !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: contain !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b5b5b5' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cline x1='15.5' y1='15.5' x2='21' y2='21'/%3E%3C/svg%3E") !important;
+    transition: filter 0.2s ease !important;
+}
+
+.product-search-form button.header-search-button:hover::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e60000' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cline x1='15.5' y1='15.5' x2='21' y2='21'/%3E%3C/svg%3E") !important;
+}
+
+/*Избранное(Сердечки на товарах и страница)*/
+.woocommerce ul.products li.product {
+    position: relative !important;
+}
+
+.technoshop-wishlist-btn {
+    position: absolute !important;
+    top: 12px !important;
+    left: 12px !important;
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 50% !important;
+    border: 1px solid #e5e7eb !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    color: #9ca3af !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    z-index: 12 !important;
+    padding: 0 !important;
+    transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease !important;
+}
+
+.technoshop-wishlist-btn:hover {
+    color: #e60000 !important;
+    border-color: #e60000 !important;
+    transform: scale(1.06);
+}
+
+.technoshop-wishlist-btn.is-active {
+    color: #e60000 !important;
+    border-color: #fecaca !important;
+    background: #fff5f5 !important;
+}
+
+.technoshop-wishlist-btn.is-active svg {
+    fill: #e60000 !important;
+}
+
+.technoshop-header-wishlist-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    color: #111827;
+    text-decoration: none;
+}
+
+.technoshop-header-wishlist-link:hover {
+    color: #e60000;
+}
+
+.technoshop-wishlist-count {
+    position: absolute;
+    top: -6px;
+    right: -8px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #e60000;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    align-items: center;
+    justify-content: center;
+}
+
+.technoshop-wishlist-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+@media (max-width: 991px) {
+    .technoshop-wishlist-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.technoshop-wishlist-card {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #e6e6e6;
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.technoshop-wishlist-remove {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    background: transparent !important;
+    border: none !important;
+    color: #9ca3af !important;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 !important;
+}
+
+.technoshop-wishlist-remove:hover {
+    color: #e60000 !important;
+}
+
+.technoshop-wishlist-thumb img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    display: block;
+}
+
+.technoshop-wishlist-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #111827;
+    text-decoration: none;
+}
+
+.technoshop-wishlist-price {
+    font-weight: 700;
+    margin-top: auto;
+}
+
+.technoshop-wishlist-open {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background: #e60000;
+    color: #ffffff !important;
+    padding: 10px 14px;
+    border-radius: 6px;
+    text-decoration: none !important;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.technoshop-wishlist-open:hover {
+    background: #b30000;
+}
+
+/* 1. Убираем заголовки страниц ("Мой аккаунт", "Корзина", "Избранное" и т.д.) */
+body.page .entry-header,
+body.woocommerce-cart .entry-header,
+body.woocommerce-checkout .entry-header,
+body.woocommerce-account .entry-header {
+    display: none !important;
+}
+/* 2. Выравниваем в одну ровную строку: Мой аккаунт, Избранное, Корзина */
+.header-woo-icon-container {
+    display: flex !important;
+    align-items: center !important;
+    gap: 18px !important;
+}
+.header-woo-icon-container .woocommerce-bar-icons {
+    display: flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+.header-my-account .header-login,
+.header-cart,
+.header-cart-block,
+.header-cart-inner {
+    display: flex !important;
+    align-items: center !important;
+}
+.header-my-account .header-login a,
+.technoshop-header-wishlist-link,
+.header-cart a.cart-contents {
+    width: 26px !important;
+    height: 26px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    line-height: 1 !important;
+}
+.header-my-account .header-login a::before,
+.header-cart a.cart-contents::before {
+    width: 22px !important;
+    height: 22px !important;
+}
+/* Меняем иконку "Избранное" в шапке на контурное сердце (как на скрине) */
+.technoshop-header-wishlist-link svg {
+    display: none !important;
+}
+.technoshop-header-wishlist-link::before {
+    content: "" !important;
+    width: 22px !important;
+    height: 22px !important;
+    display: inline-block !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: contain !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23222222' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20.5s-7.5-4.7-9.8-9.3A5.4 5.4 0 0 1 12 6.2a5.4 5.4 0 0 1 9.8 5c-2.3 4.6-9.8 9.3-9.8 9.3z'/%3E%3C/svg%3E") !important;
+}
+.technoshop-header-wishlist-link:hover::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e60000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20.5s-7.5-4.7-9.8-9.3A5.4 5.4 0 0 1 12 6.2a5.4 5.4 0 0 1 9.8 5c-2.3 4.6-9.8 9.3-9.8 9.3z'/%3E%3C/svg%3E") !important;
+}
+/* Убираем счётчики количества с избранного и корзины + сумму корзины */
+.technoshop-wishlist-count,
+.header-cart a.cart-contents .count,
+.header-cart a.cart-contents .amount-cart {
+    display: none !important;
+}
+/* 3. Делаем сердце на карточке товара белым внутри по умолчанию (фикс чёрной заливки) */
+.technoshop-wishlist-btn svg,
+.technoshop-wishlist-btn svg path {
+    fill: #ffffff !important;
+    stroke: #6b7280 !important;
+    stroke-width: 2 !important;
+}
+.technoshop-wishlist-btn:hover svg,
+.technoshop-wishlist-btn:hover svg path {
+    stroke: #e60000 !important;
+}
+.technoshop-wishlist-btn.is-active svg,
+.technoshop-wishlist-btn.is-active svg path {
+    fill: #e60000 !important;
+    stroke: #e60000 !important;
+}
+
+body.woocommerce-cart .entry-header,
+body.woocommerce-cart .wp-block-post-title,
+body.woocommerce-cart .entry-content > h1:first-child,
+body.woocommerce-cart .entry-content > .wp-block-heading:first-child {
+    display: none !important;
+}
+
+/* =========================================
+   11. СТРАНИЦА "МОЙ АККАУНТ" (ВХОД, РЕГИСТРАЦИЯ, ОШИБКИ)
+   ========================================= */
+
+/* Фикс блока ошибки/уведомления (значок не наезжает на текст) */
+.woocommerce-error,
+.woocommerce-message,
+.woocommerce-info {
+    padding: 14px 18px 14px 48px !important;
+    border-radius: 8px !important;
+    border: 1px solid #fecaca !important;
+    border-left: 4px solid #e60000 !important;
+    background-color: #fff5f5 !important;
+    color: #1f2937 !important;
+    position: relative !important;
+    margin-bottom: 24px !important;
+    line-height: 1.5 !important;
+}
+
+.woocommerce-message {
+    border-color: #bbf7d0 !important;
+    border-left-color: #16a34a !important;
+    background-color: #f0fdf4 !important;
+}
+
+.woocommerce-info {
+    border-color: #bfdbfe !important;
+    border-left-color: #2563eb !important;
+    background-color: #eff6ff !important;
+}
+
+.woocommerce-error::before,
+.woocommerce-message::before,
+.woocommerce-info::before {
+    position: absolute !important;
+    left: 16px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    margin: 0 !important;
+}
+
+.woocommerce-error li {
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+}
+
+/* Аккуратные карточки "Вход" и "Регистрация" */
+.woocommerce form.login,
+.woocommerce form.register {
+    border: 1px solid #e5e7eb !important;
+    border-radius: 10px !important;
+    padding: 24px !important;
+    background-color: #ffffff !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03) !important;
+}
+
+.woocommerce form.login .form-row input.input-text,
+.woocommerce form.register .form-row input.input-text {
+    height: 42px !important;
+    padding: 8px 12px !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 6px !important;
+    font-size: 14px !important;
+    box-sizing: border-box !important;
+    background-color: #ffffff !important;
+}
+
+.woocommerce form.login .form-row input.input-text:focus,
+.woocommerce form.register .form-row input.input-text:focus {
+    border-color: #e60000 !important;
+    outline: none !important;
+}
+
+/* Фикс значка глазка (строго по центру поля пароля) */
+.woocommerce form .password-input {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+}
+
+.woocommerce form .password-input input.input-text {
+    padding-right: 40px !important;
+}
+
+.woocommerce form .show-password-input {
+    position: absolute !important;
+    right: 12px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+}
+
+/* Кнопки "Войти" и "Регистрация" */
+.woocommerce form.login button.button,
+.woocommerce form.register button.button {
+    background-color: #e60000 !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 6px !important;
+    padding: 10px 22px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: background-color 0.2s ease !important;
+}
+
+.woocommerce form.login button.button:hover,
+.woocommerce form.register button.button:hover {
+    background-color: #b30000 !important;
+}
+
+/* Увеличиваем верхнюю красную панель и шрифт в ней */
+.site-header .top-bar-menu {
+    padding: 10px 0 !important;
+    min-height: 44px !important;
+}
+
+.site-header .top-bar-menu .left-menu ul li a,
+.site-header .top-bar-menu .right-menu ul li a {
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    padding: 4px 12px !important;
+    color: #ffffff !important;
+}
+
+.site-header .top-bar-menu .left-menu ul li a:hover,
+.site-header .top-bar-menu .right-menu ul li a:hover {
+    color: #ffe5e5 !important;
+}
+
+/* =========================================
+   12. КАТАЛОГ (БЕЗ ЗАГОЛОВКА) И НОВЫЙ ДИЗАЙН КОРЗИНЫ
+   ========================================= */
+
+/* 1. Убираем текст "Каталог товаров" со страницы каталога */
+body.post-type-archive-product .woocommerce-products-header__title,
+body.post-type-archive-product .page-title,
+body.post-type-archive-product .entry-header {
+    display: none !important;
+}
+
+/* 2. Строки товаров в корзине: белые, с серой полосой и тенью при наведении */
+.wc-block-cart-items__row {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #e5e7eb !important;
+    border-radius: 8px !important;
+    padding: 16px 14px !important;
+    margin-bottom: 6px !important;
+    position: relative !important;
+    transition: box-shadow 0.25s ease, transform 0.2s ease !important;
+}
+
+.wc-block-cart-items__row:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+.wc-block-cart-items__row td {
+    background: transparent !important;
+    border: none !important;
+}
+
+/* Прячем лишнее описание, оставляя название, цену, код товара и количество */
+.wc-block-components-product-metadata__description {
+    display: none !important;
+}
+
+/* Кнопка "В избранное" внутри строки корзины */
+.technoshop-cart-fav-btn {
+    background: transparent !important;
+    border: none !important;
+    color: #9ca3af !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    font-size: 13px !important;
+    cursor: pointer !important;
+    padding: 4px 0 !important;
+    margin-left: 14px !important;
+    transition: color 0.2s ease !important;
+}
+
+.technoshop-cart-fav-btn svg,
+.technoshop-cart-fav-btn svg path {
+    fill: #ffffff !important;
+    stroke: #9ca3af !important;
+    stroke-width: 2 !important;
+}
+
+.technoshop-cart-fav-btn:hover,
+.technoshop-cart-fav-btn.is-active {
+    color: #e60000 !important;
+}
+
+.technoshop-cart-fav-btn.is-active svg,
+.technoshop-cart-fav-btn.is-active svg path {
+    fill: #e60000 !important;
+    stroke: #e60000 !important;
+}
+
+/* 3. Правый блок итогов в корзине (как на 2-м скриншоте) */
+.wp-block-woocommerce-cart-totals-block {
+    background-color: #f5f5f5 !important;
+    border-radius: 12px !important;
+    padding: 24px !important;
+    border: none !important;
+}
+
+.wp-block-woocommerce-cart-totals-block .wc-block-cart__totals-title {
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    color: #111827 !important;
+    text-transform: none !important;
+    border-bottom: none !important;
+    padding-bottom: 2px !important;
+    margin-bottom: 4px !important;
+}
+
+.technoshop-cart-summary-count {
+    font-size: 14px !important;
+    color: #6b7280 !important;
+    margin-bottom: 14px !important;
+    line-height: 1.3 !important;
+}
+
+/* Оранжевая кнопка "Использовать промокод" (раскрывает поле по клику) */
+.wp-block-woocommerce-cart-totals-block .wc-block-components-totals-coupon {
+    border-top: none !important;
+    border-bottom: none !important;
+    padding: 6px 0 !important;
+}
+
+.wp-block-woocommerce-cart-totals-block .wc-block-components-panel__button {
+    color: #ff4800 !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    padding: 4px 0 !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+}
+
+.wp-block-woocommerce-cart-totals-block .wc-block-components-panel__button:hover {
+    color: #e03e00 !important;
+}
+
+/* Убираем блок "Бесплатная доставка" и лишние разделительные линии */
+.wp-block-woocommerce-cart-totals-block .wc-block-components-totals-shipping {
+    display: none !important;
+}
+
+.wp-block-woocommerce-cart-totals-block .wc-block-components-totals-wrapper {
+    border-top: none !important;
+    border-bottom: none !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin: 0 !important;
+}
+
+.wp-block-woocommerce-cart-totals-block .wp-block-woocommerce-cart-order-summary-totals-block {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin: 0 !important;
+}
+
+.wp-block-woocommerce-cart-totals-block .wc-block-components-totals-wrapper::after {
+    display: none !important;
+}
+
+/* Итоговая сумма крупно (без текста "Предполагаемый итог") */
+.wp-block-woocommerce-cart-totals-block .wc-block-components-totals-footer-item {
+    border-top: none !important;
+    padding-top: 10px !important;
+    padding-bottom: 14px !important;
+    margin: 0 !important;
+}
+
+.wp-block-woocommerce-cart-totals-block .wc-block-components-totals-footer-item .wc-block-components-totals-item__label {
+    display: none !important;
+}
+
+.wp-block-woocommerce-cart-totals-block .wc-block-components-totals-footer-item .wc-block-components-totals-item__value {
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    color: #111827 !important;
+}
+
+/* Оранжевая кнопка "Перейти к оформлению заказа" */
+.wp-block-woocommerce-cart-totals-block .wc-block-cart__submit-button,
+.wp-block-woocommerce-cart-totals-block .wc-block-components-button.contained {
+    background-color: #ff4800 !important;
+    color: #ffffff !important;
+    border-radius: 8px !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    min-height: 46px !important;
+    border: none !important;
+    transition: background-color 0.2s ease !important;
+}
+
+.wp-block-woocommerce-cart-totals-block .wc-block-cart__submit-button:hover,
+.wp-block-woocommerce-cart-totals-block .wc-block-components-button.contained:hover {
+    background-color: #e03e00 !important;
+}
+
+/* =========================================
+   13. ПОДПИСИ ПОД ИКОНКАМИ В ШАПКЕ (ВОЙТИ / ИЗБРАННОЕ / КОРЗИНА)
+   ========================================= */
+.header-woo-icon-container {
+    gap: 22px !important;
+}
+
+.header-my-account .header-login a,
+.technoshop-header-wishlist-link,
+.header-cart a.cart-contents {
+    width: auto !important;
+    height: auto !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 4px !important;
+    text-decoration: none !important;
+}
+
+.header-my-account .header-login a::after,
+.technoshop-header-wishlist-link::after,
+.header-cart a.cart-contents::after {
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    color: #4b5563 !important;
+    line-height: 1.1 !important;
+    white-space: nowrap !important;
+    transition: color 0.2s ease !important;
+}
+
+.header-my-account .header-login a::after {
+    content: "Войти" !important;
+}
+
+.technoshop-header-wishlist-link::after {
+    content: "Избранное" !important;
+}
+
+.header-cart a.cart-contents::after {
+    content: "Корзина" !important;
+}
+
+.header-my-account .header-login a:hover::after,
+.technoshop-header-wishlist-link:hover::after,
+.header-cart a.cart-contents:hover::after {
+    color: #e60000 !important;
+}
+
+/* Убираем серые разделительные полоски в правом блоке корзины */
+.wp-block-woocommerce-cart-totals-block {
+    --wc-separator-color: transparent !important;
+}
+
+.wp-block-woocommerce-cart-totals-block .wc-block-cart__totals-title,
+.wp-block-woocommerce-cart-totals-block .wp-block-woocommerce-cart-order-summary-totals-block,
+.wp-block-woocommerce-cart-totals-block .wp-block-woocommerce-cart-order-summary-coupon-form-block,
+.wp-block-woocommerce-cart-totals-block .wp-block-woocommerce-cart-order-summary-block > div,
+.wp-block-woocommerce-cart-totals-block .wc-block-components-totals-wrapper,
+.wp-block-woocommerce-cart-totals-block .wc-block-components-totals-coupon,
+.wp-block-woocommerce-cart-totals-block .wc-block-components-totals-footer-item,
+.wp-block-woocommerce-cart-totals-block .wc-block-cart__submit-container,
+.wp-block-woocommerce-cart-totals-block .wc-block-components-totals-wrapper::before,
+.wp-block-woocommerce-cart-totals-block .wc-block-components-totals-wrapper::after,
+.wp-block-woocommerce-cart-totals-block .wc-block-cart__submit-container::before,
+.wp-block-woocommerce-cart-totals-block .wc-block-cart__submit-container::after {
+    border-top: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+}
+
+.wp-block-woocommerce-cart-totals-block .wc-block-components-totals-wrapper::after,
+.wp-block-woocommerce-cart-totals-block .wc-block-cart__submit-container::before {
+    display: none !important;
+    content: none !important;
+}
+
+/* =========================================
+   14. ОФОРМЛЕНИЕ ЗАКАЗА (ПОЛЯ ВВОДА И ПРАВЫЙ САЙДБАР)
+   ========================================= */
+
+/* Поля ввода и выпадающие списки */
+.wc-block-checkout .wc-block-components-text-input,
+.wc-block-checkout .wc-block-components-combobox,
+.wc-block-checkout .wc-block-components-select {
+    margin-top: 14px !important;
+}
+
+.wc-block-checkout .wc-block-components-text-input input,
+.wc-block-checkout .wc-block-components-combobox input,
+.wc-block-checkout .wc-block-components-select select {
+    background-color: #f9fafb !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 8px !important;
+    color: #111827 !important;
+    font-size: 14px !important;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.wc-block-checkout .wc-block-components-text-input input:focus,
+.wc-block-checkout .wc-block-components-combobox input:focus,
+.wc-block-checkout .wc-block-components-select select:focus {
+    background-color: #ffffff !important;
+    border-color: #ff4800 !important;
+    box-shadow: 0 0 0 3px rgba(255, 72, 0, 0.12) !important;
+    outline: none !important;
+}
+
+/* Правый сайдбар "Детали заказа" */
+.wp-block-woocommerce-checkout-order-summary-block {
+    background-color: #f8f9fa !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 12px !important;
+    padding: 20px !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04) !important;
+}
+
+.wp-block-woocommerce-checkout-order-summary-block .wc-block-components-order-summary__title {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    color: #111827 !important;
+    margin-bottom: 8px !important;
+}
+
+/* Разделяем товары в "Детали заказа" серой полоской */
+.wp-block-woocommerce-checkout-order-summary-block .wc-block-components-order-summary-item {
+    border-bottom: 1px solid #e5e7eb !important;
+    padding: 14px 0 !important;
+    margin: 0 !important;
+}
+
+.wp-block-woocommerce-checkout-order-summary-block .wc-block-components-order-summary-item:last-child {
+    border-bottom: none !important;
+}
+
+/* Бейдж количества на картинке товара */
+.wp-block-woocommerce-checkout-order-summary-block .wc-block-components-order-summary-item__quantity {
+    background-color: #ff4800 !important;
+    color: #ffffff !important;
+    border: 2px solid #ffffff !important;
+}
+
+/* Кнопка "Оформить заказ" в едином стиле с корзиной */
+.wc-block-checkout .wc-block-components-checkout-place-order-button {
+    background-color: #ff4800 !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 8px !important;
+    min-height: 46px !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    transition: background-color 0.2s ease !important;
+}
+
+.wc-block-checkout .wc-block-components-checkout-place-order-button:hover {
+    background-color: #e03e00 !important;
+}
+
+
+/* Убираем галочку "Использовать этот адрес для выставления счетов" */
+.wc-block-checkout__use-address-for-billing {
+    display: none !important;
+}
+
+/* Расширяем правый сайдбар и выравниваем внутренние отступы в "Детали заказа" */
+@media (min-width: 920px) {
+    .wc-block-checkout .wc-block-components-sidebar {
+        flex: 0 0 430px !important;
+        width: 430px !important;
+        max-width: 100% !important;
+    }
+}
+
+.wp-block-woocommerce-checkout-order-summary-block {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    padding: 22px 24px !important;
+}
+
+.wp-block-woocommerce-checkout-order-summary-block .wc-block-components-order-summary-item {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.wp-block-woocommerce-checkout-order-summary-block .wc-block-components-order-summary-item__description {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    padding-right: 8px !important;
+}
+
+.wp-block-woocommerce-checkout-order-summary-block .wc-block-components-order-summary-item__total-price {
+    flex: 0 0 auto !important;
+    margin-left: auto !important;
+    text-align: right !important;
+    white-space: nowrap !important;
+}
+
+/* Фикс поля "Страна/регион" в оформлении заказа */
+.wc-block-checkout .wc-block-components-address-form__country,
+.wc-block-checkout .wc-block-components-country-input,
+.wc-block-checkout .wc-blocks-components-select {
+    margin-top: 14px !important;
+}
+
+.wc-block-checkout .wc-blocks-components-select .wc-blocks-components-select__container {
+    background-color: #f9fafb !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.wc-block-checkout .wc-blocks-components-select .wc-blocks-components-select__select {
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #111827 !important;
+}
+
+.wc-block-checkout .wc-blocks-components-select .wc-blocks-components-select__container:focus-within {
+    background-color: #ffffff !important;
+    border-color: #ff4800 !important;
+    box-shadow: 0 0 0 3px rgba(255, 72, 0, 0.12) !important;
+}
+
+/* Убираем "Подытог" и "Бесплатная доставка" в правом сайдбаре оформления заказа */
+.wp-block-woocommerce-checkout-order-summary-subtotal-block,
+.wp-block-woocommerce-checkout-order-summary-shipping-block,
+.wp-block-woocommerce-checkout-order-summary-block .wc-block-components-totals-shipping {
+    display: none !important;
+}
+
+
+/* Скрываем Параметры доставки и Примечание (Способы оплаты оставляем) */
+.wp-block-woocommerce-checkout-shipping-methods-block,
+.wp-block-woocommerce-checkout-shipping-method-block,
+.wp-block-woocommerce-checkout-shipping-options-block,
+.wc-block-checkout__shipping-option,
+.wp-block-woocommerce-checkout-order-note-block {
+    display: none !important;
+}
+
+
+
+/* Убираем двойные серые полоски между купонами и "Итого" в правом сайдбаре */
+.wp-block-woocommerce-checkout-order-summary-block {
+    --wc-separator-color: transparent !important;
+}
+
+.wp-block-woocommerce-checkout-order-summary-totals-block,
+.wp-block-woocommerce-checkout-order-summary-coupon-form-block,
+.wp-block-woocommerce-checkout-order-summary-block .wc-block-components-totals-wrapper,
+.wp-block-woocommerce-checkout-order-summary-block .wc-block-components-totals-footer-item,
+.wp-block-woocommerce-checkout-order-summary-block .wc-block-components-totals-wrapper::before,
+.wp-block-woocommerce-checkout-order-summary-block .wc-block-components-totals-wrapper::after {
+    border-top: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+}
+
+.wp-block-woocommerce-checkout-fields-block,
+.wc-block-checkout__main,
+.wc-block-checkout__main > .wc-block-checkout__form,
+.wc-block-checkout .wc-block-components-main {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.wc-block-checkout__contact-fields,
+.wp-block-woocommerce-checkout-contact-information-block {
+    order: 1 !important;
+}
+
+.wc-block-checkout__shipping-fields,
+.wp-block-woocommerce-checkout-shipping-address-block,
+.wc-block-checkout__billing-fields,
+.wp-block-woocommerce-checkout-billing-address-block {
+    order: 2 !important;
+}
+
+.wc-block-checkout__payment-method,
+.wp-block-woocommerce-checkout-payment-block {
+    order: 3 !important;
+}
+
+.wc-block-checkout__terms,
+.wp-block-woocommerce-checkout-terms-block {
+    order: 98 !important;
+}
+
+.wc-block-checkout__actions,
+.wp-block-woocommerce-checkout-actions-block {
+    order: 99 !important;
+}
+
+/* Компактная кнопка "Применить" на одной линии с полем промокода */
+.wc-block-components-totals-coupon__form {
+    display: flex !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+}
+
+.wc-block-components-totals-coupon__form .wc-block-components-totals-coupon__input,
+.wc-block-checkout .wc-block-components-totals-coupon__form .wc-block-components-text-input {
+    margin-top: 0 !important;
+    flex: 1 1 auto !important;
+}
+
+.wc-block-components-totals-coupon__form .wc-block-components-totals-coupon__input input {
+    height: 40px !important;
+    min-height: 40px !important;
+    box-sizing: border-box !important;
+}
+
+.wc-block-components-totals-coupon__form .wc-block-components-totals-coupon__button {
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 14px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    border-radius: 8px !important;
+    margin: 0 !important;
+    flex: 0 0 auto !important;
+    align-self: center !important;
+}
+/* =========================================
+   15. БЛОК "ПОПУЛЯРНЫЕ КАТЕГОРИИ" НА ГЛАВНОЙ
+   ========================================= */
+.technoshop-popcats {
+    margin: 28px 0 36px 0 !important;
+    overflow: visible !important;
+}
+
+.technoshop-popcats-header {
+    margin-bottom: 18px;
+}
+
+.technoshop-popcats-title {
+    display: inline-block;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    color: #111827 !important;
+    margin: 0 !important;
+    padding-bottom: 8px !important;
+    border-bottom: 2px solid #111827 !important;
+}
+
+.technoshop-popcats-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+    padding: 4px 2px 10px 2px !important;
+    overflow: visible !important;
+}
+
+@media (max-width: 1024px) {
+    .technoshop-popcats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .technoshop-popcats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.entry-content a.technoshop-popcat-card,
+.technoshop-popcats a.technoshop-popcat-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background-color: #ffffff !important;
+    border: 1.5px solid #e2e5ea !important;
+    border-bottom: 1.5px solid #e2e5ea !important;
+    border-radius: 12px !important;
+    padding: 18px 12px 16px !important;
+    box-sizing: border-box !important;
+    text-decoration: none !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03) !important;
+    transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.2s ease !important;
+}
+
+.entry-content a.technoshop-popcat-card:hover,
+.technoshop-popcats a.technoshop-popcat-card:hover {
+    border-color: #cbd5e1 !important;
+    border-bottom-color: #cbd5e1 !important;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08) !important;
+    transform: translateY(-2px);
+}
+
+.technoshop-popcat-media {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.technoshop-popcat-name {
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    color: #1f2937 !important;
+    text-align: center !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    line-height: 1.3 !important;
+}
+
+.technoshop-popcat-arrow {
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.technoshop-popcat-card:hover .technoshop-popcat-name {
+    color: #ff4800 !important;
+}
+
+.technoshop-popcat-card:hover .technoshop-popcat-arrow {
+    transform: translateX(3px);
+}
+
+/* =========================================
+   17. ОФОРМЛЕНИЕ ЗАКАЗА: РОВНЫЕ ОТСТУПЫ И КРАСИВЫЕ СПОСОБЫ ОПЛАТЫ
+   ========================================= */
+
+/* 1. Одинаковое расстояние сверху и снизу у "Страна/регион".
+      Раньше отступ 14px накладывался дважды (на обёртку и на вложенный select),
+      поэтому сверху было больше, чем снизу. */
+.wc-block-checkout .wc-block-components-address-form__country,
+.wc-block-checkout .wc-block-components-country-input {
+    margin-top: 16px !important;
+    margin-bottom: 0 !important;
+}
+
+.wc-block-checkout .wc-block-components-address-form__country .wc-blocks-components-select,
+.wc-block-checkout .wc-block-components-country-input .wc-blocks-components-select {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+/* Поле "Адрес" и остальные текстовые поля — тот же отступ сверху */
+.wc-block-checkout .wc-block-components-address-form .wc-block-components-text-input,
+.wc-block-checkout .wc-block-components-address-form__address_1,
+.wc-block-checkout .wc-block-components-address-form__address_2-toggle {
+    margin-top: 16px !important;
+}
+
+/* =========================================
+   18. СПОСОБЫ ОПЛАТЫ: 3 ПРОСТЫЕ КНОПКИ + РАЗДЕЛИТЕЛИ МЕЖДУ СЕКЦИЯМИ
+   ========================================= */
+
+/* Убираем общую рамку вокруг группы */
+.wc-block-checkout__payment-method .wc-block-components-radio-control,
+.wc-block-checkout__payment-method .wc-block-components-radio-control--highlight-checked,
+.wc-block-checkout__payment-method .wc-block-components-radio-control--highlight-checked::after {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+}
+
+.wc-block-checkout__payment-method .wc-block-components-radio-control {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+}
+
+/* Внешняя карточка: одна рамка, фиксированная высота */
+.wc-block-checkout__payment-method .wc-block-components-radio-control-accordion-option {
+    position: relative !important;
+    box-sizing: border-box !important;
+    height: 54px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background-color: #ffffff !important;
+    border: 1.5px solid #e5e7eb !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+    transition: border-color 0.15s ease, background-color 0.15s ease !important;
+}
+
+.wc-block-checkout__payment-method .wc-block-components-radio-control-accordion-option::after {
+    display: none !important;
+    content: none !important;
+}
+
+.wc-block-checkout__payment-method .wc-block-components-radio-control-accordion-option:hover {
+    border-color: #cbd5e1 !important;
+}
+
+.wc-block-checkout__payment-method .wc-block-components-radio-control-accordion-option:has(input:checked) {
+    border-color: #ff4800 !important;
+    background-color: #fff8f4 !important;
+}
+
+/* Внутренняя строка: без рамки, на всю высоту карточки, место слева под кружок */
+.wc-block-checkout__payment-method .wc-block-components-radio-control__option {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    height: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 0 18px 0 52px !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+}
+
+.wc-block-checkout__payment-method .wc-block-components-radio-control__option::after,
+.wc-block-checkout__payment-method .wc-block-components-radio-control__option-layout::after {
+    display: none !important;
+    content: none !important;
+}
+
+.wc-block-checkout__payment-method .wc-block-components-radio-control__option-layout {
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Кружок строго слева по центру */
+.wc-block-checkout__payment-method .wc-block-components-radio-control__input {
+    position: absolute !important;
+    left: 18px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    margin: 0 !important;
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    min-height: 20px !important;
+    border: 2px solid #cbd5e1 !important;
+    border-radius: 50% !important;
+    background-color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+.wc-block-checkout__payment-method .wc-block-components-radio-control__input:checked {
+    border-color: #ff4800 !important;
+}
+
+.wc-block-checkout__payment-method .wc-block-components-radio-control__input:checked::before {
+    background-color: #ff4800 !important;
+    width: 10px !important;
+    height: 10px !important;
+}
+
+.wc-block-checkout__payment-method .wc-block-components-radio-control__label {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    color: #111827 !important;
+}
+
+/* Скрываем описание, чтобы кнопка не растягивалась при выборе */
+.wc-block-checkout__payment-method .wc-block-components-radio-control-accordion-content,
+.wc-block-checkout__payment-method .wc-block-components-radio-control__description {
+    display: none !important;
+}
+
+/* Разделители между секциями (по одной линии) */
+.wp-block-woocommerce-checkout-contact-information-block,
+.wp-block-woocommerce-checkout-shipping-address-block,
+.wp-block-woocommerce-checkout-payment-block {
+    padding-bottom: 28px !important;
+    margin-bottom: 28px !important;
+    border-bottom: 1px solid #e5e7eb !important;
+}
+
+/* =========================================
+   19. СЛАЙДЕР БЕЗ БЕЛОГО ФОНА У ТОВАРОВ + КАРТОЧКА ТОВАРА БЕЗ САЙДБАРА
+   ========================================= */
+
+/* 1. Делаем все 4 слайда светлыми технологичными градиентами,
+      чтобы режим mix-blend-mode: multiply полностью растворял белый фон картинок */
+.technoshop-slide--sky {
+    background: linear-gradient(115deg, #dff1ff 0%, #c6e6ff 55%, #eef7ff 100%) !important;
+    color: #0a2540 !important;
+}
+
+.technoshop-slide--dark {
+    background: linear-gradient(115deg, #e8edff 0%, #d6e0ff 55%, #f3f6ff 100%) !important;
+    color: #0f172a !important;
+}
+
+.technoshop-slide--warm {
+    background: linear-gradient(115deg, #fff1eb 0%, #ffe2d6 55%, #fff7f3 100%) !important;
+    color: #1f2937 !important;
+}
+
+.technoshop-slide--blue {
+    background: linear-gradient(115deg, #e0f7f6 0%, #c7f0ee 55%, #effcfc 100%) !important;
+    color: #0a2540 !important;
+}
+
+/* Убираем полупрозрачную подложку-квадрат вокруг картинки и снимаем изоляцию слоя */
+.technoshop-slide-visual {
+    z-index: auto !important;
+    isolation: auto !important;
+}
+
+.technoshop-slide-img-wrap {
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    width: 260px !important;
+    height: 230px !important;
+    z-index: auto !important;
+    isolation: auto !important;
+}
+
+/* Растворяем белый фон самого фото товара (JPG/PNG) + точная обтравка через Canvas */
+.technoshop-slide-product-img {
+    mix-blend-mode: multiply !important;
+    filter: brightness(1.03) contrast(1.05) !important;
+    background: transparent !important;
+}
+
+.technoshop-slide-product-img.is-cutout {
+    mix-blend-mode: normal !important;
+    filter: drop-shadow(0 10px 20px rgba(15, 23, 42, 0.16)) !important;
+}
+
+/* Делаем точки переключения слайдов заметными на светлых фонах */
+.technoshop-slider-dot {
+    background: rgba(15, 23, 42, 0.25) !important;
+}
+
+.technoshop-slider-dot.is-active {
+    background: #ff4800 !important;
+}
+
+/* 2. Убираем левый сайдбар на странице открытого товара и растягиваем карточку на всю ширину */
+body.single-product #secondary {
+    display: none !important;
+}
+
+body.single-product .page-grid {
+    display: block !important;
+}
+
+body.single-product .site-main {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+}
+
+/* =========================================
+   ПАГИНАЦИЯ И ФИЛЬТР КАТАЛОГА
+   ========================================= */
+.woocommerce nav.woocommerce-pagination ul.page-numbers li span.page-numbers.current,
+.woocommerce nav.woocommerce-pagination ul.page-numbers li a.page-numbers:hover,
+.woocommerce nav.woocommerce-pagination ul.page-numbers li a.page-numbers:focus,
+nav.woocommerce-pagination ul.page-numbers li span.current,
+nav.woocommerce-pagination ul.page-numbers li a:hover {
+    background-color: #990000 !important;
+    border-color: #990000 !important;
+    color: #ffffff !important;
+}
+
+/* =========================================
+   КОНТАКТЫ, ГРАФИК РАБОТЫ И ПЛАШКИ В ШАПКЕ
+   ========================================= */
+.main-menu-wrap .header-wrapper {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 20px !important;
+}
+.main-menu-wrap .nav-wrap {
+    margin-left: auto !important;
+    display: flex !important;
+    align-items: center !important;
+}
+.technoshop-header-info {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+.technoshop-header-badges {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.technoshop-header-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #fff6f5;
+    border: 1px solid #ffd8d4;
+    border-radius: 10px;
+    padding: 7px 12px;
+}
+.technoshop-header-badge-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #e60000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(230, 0, 0, 0.08);
+}
+.technoshop-header-badge-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+.technoshop-header-badge-text strong {
+    font-size: 13px;
+    font-weight: 700;
+    color: #111827;
+    white-space: nowrap;
+}
+.technoshop-header-badge-text span {
+    font-size: 11.5px;
+    color: #6b7280;
+    white-space: nowrap;
+}
+.technoshop-header-location {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-left: 18px;
+    border-left: 1px solid #e5e7eb;
+}
+.technoshop-header-loc-icon {
+    color: #e60000;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+.technoshop-header-loc-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.28;
+}
+.technoshop-header-loc-text strong {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1f2937;
+    white-space: nowrap;
+}
+.technoshop-header-loc-text span {
+    font-size: 11.5px;
+    color: #6b7280;
+    white-space: nowrap;
+}
+.technoshop-header-contacts {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding-left: 18px;
+    border-left: 1px solid #e5e7eb;
+    line-height: 1.25;
+}
+.technoshop-header-phone {
+    font-size: 18px !important;
+    font-weight: 800 !important;
+    color: #111827 !important;
+    text-decoration: none !important;
+    white-space: nowrap;
+    letter-spacing: -0.2px;
+    transition: color 0.2s ease;
+}
+.technoshop-header-phone:hover {
+    color: #e60000 !important;
+}
+.technoshop-header-hours {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 3px;
+    font-size: 12px;
+    color: #4b5563;
+    white-space: nowrap;
+}
+.technoshop-header-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #16a34a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
+    flex-shrink: 0;
+}
+@media (max-width: 1199px) {
+    .technoshop-header-location {
+        display: none;
+    }
+}
+@media (max-width: 991px) {
+    .technoshop-header-badges {
+        display: none;
+    }
+    .technoshop-header-contacts {
+        border-left: none;
+        padding-left: 0;
+    }
+}
+@media (max-width: 575px) {
+    .technoshop-header-info {
+        display: none;
+    }
+}
+
+/* Убираем черную заливку внутри контурных SVG-иконок в шапке */
+.technoshop-header-info svg {
+    fill: none !important;
+}
+
+/* =========================================
+   КАРТОЧКИ ТОВАРОВ В КОРЗИНЕ И ОФОРМЛЕНИИ ЗАКАЗА (.wc-block-grid)
+   ========================================= */
+.wp-block-woocommerce-empty-cart-block .wp-block-button__link,
+.wc-block-cart .wp-block-button:not(.wc-block-grid__product-add-to-cart) .wp-block-button__link {
+    background-color: #e60000 !important;
+    color: #ffffff !important;
+    border-radius: 6px !important;
+    padding: 11px 22px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    border: none !important;
+    transition: background-color 0.25s ease !important;
+}
+.wp-block-woocommerce-empty-cart-block .wp-block-button__link:hover,
+.wc-block-cart .wp-block-button:not(.wc-block-grid__product-add-to-cart) .wp-block-button__link:hover {
+    background-color: #b30000 !important;
+    color: #ffffff !important;
+}
+
+.wc-block-grid ul.wc-block-grid__products {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    align-items: stretch !important;
+    list-style: none !important;
+}
+@media (max-width: 1199px) {
+    .wc-block-grid ul.wc-block-grid__products {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+}
+@media (max-width: 767px) {
+    .wc-block-grid ul.wc-block-grid__products {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+    }
+}
+
+.wc-block-grid ul.wc-block-grid__products li.wc-block-grid__product {
+    flex: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 16px !important;
+    background-color: #ffffff !important;
+    border: 1px solid #e6e6e6 !important;
+    border-radius: 8px !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease !important;
+}
+.wc-block-grid ul.wc-block-grid__products li.wc-block-grid__product:hover {
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12) !important;
+    border-color: #d0d0d0 !important;
+    transform: translateY(-3px) !important;
+}
+
+.wc-block-grid__product .wc-block-grid__product-link {
+    text-decoration: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    color: inherit !important;
+}
+.wc-block-grid__product .wc-block-grid__product-image {
+    margin: 0 0 15px 0 !important;
+}
+.wc-block-grid__product .wc-block-grid__product-image img {
+    height: 180px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+    display: block !important;
+    margin: 0 auto !important;
+}
+.wc-block-grid__product .wc-block-grid__product-title {
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    height: 60px !important;
+    margin: 0 0 10px 0 !important;
+    overflow: hidden !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;
+    -webkit-box-orient: vertical !important;
+    text-decoration: none !important;
+    color: #222222 !important;
+    text-align: left !important;
+}
+.wc-block-grid__product .wc-block-grid__product-link:hover .wc-block-grid__product-title {
+    color: #e60000 !important;
+}
+.wc-block-grid__product .wc-block-grid__product-price {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: #333333 !important;
+    text-align: left !important;
+    margin: 0 0 12px 0 !important;
+}
+
+.wc-block-grid__product .wc-block-grid__product-add-to-cart.wp-block-button {
+    width: 100% !important;
+    margin: auto 0 0 0 !important;
+    padding: 0 !important;
+    display: block !important;
+}
+.wc-block-grid__product .wc-block-grid__product-add-to-cart .wp-block-button__link {
+    width: 100% !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background-color: #e60000 !important;
+    color: #ffffff !important;
+    text-align: center !important;
+    padding: 10px 16px !important;
+    min-height: 42px !important;
+    box-sizing: border-box !important;
+    border-radius: 6px !important;
+    text-decoration: none !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    line-height: 1.2 !important;
+    border: none !important;
+    cursor: pointer !important;
+    transition: background-color 0.25s ease !important;
+}
+.wc-block-grid__product .wc-block-grid__product-add-to-cart .wp-block-button__link:hover {
+    background-color: #b30000 !important;
+    color: #ffffff !important;
+}
+.wc-block-grid__product .wc-block-grid__product-add-to-cart .added_to_cart,
+.wc-block-grid__product .wc-block-grid__product-add-to-cart.technoshop-in-cart .wp-block-button__link {
+    display: none !important;
+}
+
+/* =========================================
+   ПРИЖАТЫЙ К НИЗУ ЭКРАНА ФУТЕР (STICKY FOOTER)
+   ========================================= */
+html,
+body {
+    min-height: 100vh;
+    margin: 0;
+}
+#page {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 100vh !important;
+    width: 100%;
+}
+body.admin-bar #page {
+    min-height: calc(100vh - 32px) !important;
+}
+@media (max-width: 782px) {
+    body.admin-bar #page {
+        min-height: calc(100vh - 46px) !important;
+    }
+}
+#colophon.site-footer {
+    margin-top: auto !important;
+    width: 100% !important;
+    flex-shrink: 0 !important;
+}/* =========================================
+   СТРАНИЦА "ЗАКАЗ ПРИНЯТ" (THANK YOU PAGE)
+   ========================================= */
+body.woocommerce-order-received .woocommerce-order {
+    max-width: 980px;
+    margin: 10px auto 40px auto;
+}
+
+/* 1. Зеленый баннер успешного заказа с галочкой */
+body.woocommerce-order-received .woocommerce-thankyou-order-received,
+body.woocommerce-order-received .wc-block-order-confirmation-status {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%) !important;
+    border: 1px solid #bbf7d0 !important;
+    border-radius: 14px !important;
+    padding: 18px 22px !important;
+    margin: 0 0 22px 0 !important;
+    color: #065f46 !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 14px rgba(22, 163, 74, 0.06) !important;
+}
+
+body.woocommerce-order-received .woocommerce-thankyou-order-received::before {
+    content: "" !important;
+    width: 34px !important;
+    height: 34px !important;
+    flex: 0 0 34px !important;
+    border-radius: 50% !important;
+    background-color: #16a34a !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 10.5L8.5 14L15 6.5' stroke='%23ffffff' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: 18px 18px !important;
+    display: inline-block !important;
+}
+
+/* 2. Карточки сводки заказа (Номер, Дата, Email, Итого, Оплата) */
+body.woocommerce-order-received ul.woocommerce-order-overview,
+body.woocommerce-order-received .wc-block-order-confirmation-summary-list {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)) !important;
+    gap: 12px !important;
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 0 32px 0 !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+body.woocommerce-order-received ul.woocommerce-order-overview::before,
+body.woocommerce-order-received ul.woocommerce-order-overview::after {
+    display: none !important;
+}
+
+body.woocommerce-order-received ul.woocommerce-order-overview li,
+body.woocommerce-order-received .wc-block-order-confirmation-summary-list-item {
+    float: none !important;
+    margin: 0 !important;
+    padding: 14px 16px !important;
+    background-color: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 12px !important;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03) !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    color: #6b7280 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.03em !important;
+    line-height: 1.4 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+}
+
+body.woocommerce-order-received ul.woocommerce-order-overview li strong,
+body.woocommerce-order-received .wc-block-order-confirmation-summary-list-item__value {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    color: #111827 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    word-break: break-word !important;
+}
+
+body.woocommerce-order-received ul.woocommerce-order-overview li.total strong {
+    color: #e60000 !important;
+}
+
+/* 3. Заголовки секций */
+body.woocommerce-order-received .woocommerce-order-details__title,
+body.woocommerce-order-received .woocommerce-column__title {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    color: #111827 !important;
+    margin: 0 0 14px 0 !important;
+}
+
+/* 4. Таблица "Информация о заказе" */
+body.woocommerce-order-received .woocommerce-order-details {
+    margin-bottom: 32px !important;
+}
+
+body.woocommerce-order-received table.shop_table.order_details {
+    width: 100% !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    background-color: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04) !important;
+    margin: 0 !important;
+}
+
+body.woocommerce-order-received table.shop_table.order_details th,
+body.woocommerce-order-received table.shop_table.order_details td {
+    border: none !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    padding: 15px 22px !important;
+    vertical-align: middle !important;
+    background-color: #ffffff !important;
+}
+
+body.woocommerce-order-received table.shop_table.order_details thead th {
+    background-color: #f8fafc !important;
+    color: #64748b !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+    padding: 13px 22px !important;
+    border-bottom: 1px solid #e5e7eb !important;
+}
+
+/* Правая колонка с суммами — ровно по правому краю */
+body.woocommerce-order-received table.shop_table.order_details th:last-child,
+body.woocommerce-order-received table.shop_table.order_details td:last-child {
+    text-align: right !important;
+}
+
+/* Название товара без подчеркивания + бейдж количества */
+body.woocommerce-order-received table.shop_table.order_details td.product-name a {
+    text-decoration: none !important;
+    color: #111827 !important;
+    font-weight: 600 !important;
+    font-size: 14.5px !important;
+    transition: color 0.2s ease !important;
+}
+
+body.woocommerce-order-received table.shop_table.order_details td.product-name a:hover {
+    color: #e60000 !important;
+}
+
+body.woocommerce-order-received table.shop_table.order_details .product-quantity {
+    display: inline-block !important;
+    background-color: #f1f5f9 !important;
+    color: #334155 !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    padding: 2px 8px !important;
+    border-radius: 6px !important;
+    margin-left: 6px !important;
+}
+
+/* Строки итогов внизу таблицы */
+body.woocommerce-order-received table.shop_table.order_details tfoot th {
+    font-weight: 600 !important;
+    color: #4b5563 !important;
+    font-size: 14px !important;
+}
+
+body.woocommerce-order-received table.shop_table.order_details tfoot td {
+    font-weight: 600 !important;
+    color: #111827 !important;
+    font-size: 14.5px !important;
+}
+
+body.woocommerce-order-received table.shop_table.order_details tfoot tr:last-child th,
+body.woocommerce-order-received table.shop_table.order_details tfoot tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* Выделяем строку "Итого:" */
+body.woocommerce-order-received table.shop_table.order_details tfoot tr:nth-last-child(2) th,
+body.woocommerce-order-received table.shop_table.order_details tfoot tr:nth-last-child(2) td {
+    background-color: #fffafa !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    color: #111827 !important;
+}
+
+body.woocommerce-order-received table.shop_table.order_details tfoot tr:nth-last-child(2) td .woocommerce-Price-amount {
+    color: #e60000 !important;
+    font-size: 18px !important;
+}
+
+/* 5. Карточки "Платёжный адрес" и "Адрес доставки" одинаковой высоты */
+body.woocommerce-order-received .woocommerce-customer-details .woocommerce-columns--addresses {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+    align-items: stretch !important;
+}
+
+body.woocommerce-order-received .woocommerce-customer-details .woocommerce-columns--addresses::before,
+body.woocommerce-order-received .woocommerce-customer-details .woocommerce-columns--addresses::after {
+    display: none !important;
+}
+
+body.woocommerce-order-received .woocommerce-customer-details .woocommerce-column {
+    float: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+body.woocommerce-order-received .woocommerce-customer-details address {
+    flex: 1 1 auto !important;
+    background-color: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 14px !important;
+    padding: 20px 22px !important;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04) !important;
+    font-style: normal !important;
+    font-size: 14px !important;
+    line-height: 1.7 !important;
+    color: #374151 !important;
+    box-sizing: border-box !important;
+}
+
+body.woocommerce-order-received .woocommerce-customer-details .woocommerce-customer-details--phone,
+body.woocommerce-order-received .woocommerce-customer-details .woocommerce-customer-details--email {
+    margin-top: 8px !important;
+    margin-bottom: 0 !important;
+    color: #111827 !important;
+    font-weight: 500 !important;
+}
+
+@media (max-width: 767px) {
+    body.woocommerce-order-received .woocommerce-customer-details .woocommerce-columns--addresses {
+        grid-template-columns: 1fr !important;
+    }
+    body.woocommerce-order-received table.shop_table.order_details th,
+    body.woocommerce-order-received table.shop_table.order_details td {
+        padding: 12px 14px !important;
+    }
+}
+/* =========================================
+   ЛИЧНЫЙ КАБИНЕТ "МОЙ АККАУНТ" (ВСЕ ВКЛАДКИ)
+   ========================================= */
+
+/* 1. Сетка кабинета: слева меню-карточка, справа контент-карточка */
+body.woocommerce-account.logged-in .woocommerce {
+    display: grid !important;
+    grid-template-columns: 260px minmax(0, 1fr) !important;
+    gap: 26px !important;
+    align-items: start !important;
+    margin: 12px 0 44px 0 !important;
+}
+
+body.woocommerce-account.logged-in .woocommerce::before,
+body.woocommerce-account.logged-in .woocommerce::after {
+    display: none !important;
+}
+
+/* 2. Левое меню навигации с иконками */
+body.woocommerce-account .woocommerce-MyAccount-navigation {
+    float: none !important;
+    width: 100% !important;
+    background-color: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 14px !important;
+    padding: 10px !important;
+    box-sizing: border-box !important;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04) !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-navigation ul {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-navigation ul li {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-navigation ul li.woocommerce-MyAccount-navigation-link--customer-logout {
+    margin-top: 6px !important;
+    padding-top: 6px !important;
+    border-top: 1px solid #f1f5f9 !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-navigation ul li a {
+    display: flex !important;
+    align-items: center !important;
+    gap: 11px !important;
+    padding: 11px 14px !important;
+    border-radius: 10px !important;
+    text-decoration: none !important;
+    font-size: 14.5px !important;
+    font-weight: 500 !important;
+    color: #374151 !important;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-navigation ul li a::before {
+    content: "" !important;
+    width: 18px !important;
+    height: 18px !important;
+    flex: 0 0 18px !important;
+    display: inline-block !important;
+    background-color: currentColor !important;
+    -webkit-mask-repeat: no-repeat !important;
+    mask-repeat: no-repeat !important;
+    -webkit-mask-position: center !important;
+    mask-position: center !important;
+    -webkit-mask-size: contain !important;
+    mask-size: contain !important;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='1'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1'/%3E%3Crect x='14' y='14' width='7' height='7' rx='1'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1'/%3E%3C/svg%3E") !important;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='1'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1'/%3E%3Crect x='14' y='14' width='7' height='7' rx='1'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1'/%3E%3C/svg%3E") !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-navigation-link--orders a::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z'/%3E%3Cline x1='3' y1='6' x2='21' y2='6'/%3E%3Cpath d='M16 10a4 4 0 0 1-8 0'/%3E%3C/svg%3E") !important;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z'/%3E%3Cline x1='3' y1='6' x2='21' y2='6'/%3E%3Cpath d='M16 10a4 4 0 0 1-8 0'/%3E%3C/svg%3E") !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-navigation-link--downloads a::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/%3E%3Cpolyline points='7 10 12 15 17 10'/%3E%3Cline x1='12' y1='15' x2='12' y2='3'/%3E%3C/svg%3E") !important;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/%3E%3Cpolyline points='7 10 12 15 17 10'/%3E%3Cline x1='12' y1='15' x2='12' y2='3'/%3E%3C/svg%3E") !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-navigation-link--edit-address a::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E") !important;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E") !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-navigation-link--edit-account a::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E") !important;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E") !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-navigation-link--customer-logout a::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3Cpolyline points='16 17 21 12 16 7'/%3E%3Cline x1='21' y1='12' x2='9' y2='12'/%3E%3C/svg%3E") !important;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3Cpolyline points='16 17 21 12 16 7'/%3E%3Cline x1='21' y1='12' x2='9' y2='12'/%3E%3C/svg%3E") !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-navigation ul li:not(.is-active) a:hover {
+    background-color: #fff5f5 !important;
+    color: #e60000 !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-navigation ul li.is-active a {
+    background-color: #e60000 !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 12px rgba(230, 0, 0, 0.22) !important;
+}
+
+/* 3. Правая карточка контента (общая для всех вкладок) */
+body.woocommerce-account .woocommerce-MyAccount-content {
+    float: none !important;
+    width: 100% !important;
+    background-color: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 14px !important;
+    padding: 28px 30px !important;
+    box-sizing: border-box !important;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04) !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-content > p {
+    font-size: 15px !important;
+    line-height: 1.7 !important;
+    color: #374151 !important;
+    margin: 0 0 16px 0 !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-content > p:first-child {
+    background-color: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 14px 18px;
+    color: #111827 !important;
+}
+
+/* Ссылки внутри текста Консоли — аккуратные красные без черного подчеркивания */
+body.woocommerce-account .woocommerce-MyAccount-content p a:not(.button) {
+    color: #e60000 !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    border-bottom: 1px dashed rgba(230, 0, 0, 0.4) !important;
+    transition: color 0.2s ease, border-color 0.2s ease !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-content p a:not(.button):hover {
+    color: #b30000 !important;
+    border-bottom-style: solid !important;
+    border-bottom-color: #b30000 !important;
+}
+
+/* Подсветка номера/даты/статуса при просмотре заказа (вместо желтого маркера) */
+body.woocommerce-account .woocommerce-MyAccount-content mark {
+    background-color: #fff1f2 !important;
+    color: #e60000 !important;
+    padding: 2px 8px !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+}
+
+/* 4. Уведомления и кнопки внутри кабинета (Заказы / Загрузки) */
+body.woocommerce-account .woocommerce-MyAccount-content .woocommerce-info,
+body.woocommerce-account .woocommerce-MyAccount-content .woocommerce-message,
+body.woocommerce-account .woocommerce-MyAccount-content .woocommerce-Message {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    flex-wrap: wrap !important;
+    padding: 16px 20px !important;
+    border-radius: 12px !important;
+    margin: 0 0 22px 0 !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-content .woocommerce-info::before,
+body.woocommerce-account .woocommerce-MyAccount-content .woocommerce-message::before,
+body.woocommerce-account .woocommerce-MyAccount-content .woocommerce-Message::before {
+    display: none !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-content .button,
+body.woocommerce-account .woocommerce-MyAccount-content a.button,
+body.woocommerce-account .woocommerce-MyAccount-content button.button {
+    float: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background-color: #e60000 !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 10px 20px !important;
+    min-height: 40px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    transition: background-color 0.2s ease, transform 0.15s ease !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-content .button:hover,
+body.woocommerce-account .woocommerce-MyAccount-content a.button:hover,
+body.woocommerce-account .woocommerce-MyAccount-content button.button:hover {
+    background-color: #b30000 !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+/* 5. Таблица "Заказы" и таблица просмотра заказа */
+body.woocommerce-account .woocommerce-MyAccount-content table.shop_table {
+    width: 100% !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    background-color: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    margin: 0 0 24px 0 !important;
+    box-shadow: none !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-content table.shop_table th,
+body.woocommerce-account .woocommerce-MyAccount-content table.shop_table td {
+    border: none !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    padding: 14px 18px !important;
+    vertical-align: middle !important;
+    background-color: #ffffff !important;
+    font-size: 14px !important;
+    color: #1f2937 !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-content table.shop_table thead th {
+    background-color: #f8fafc !important;
+    color: #64748b !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+    border-bottom: 1px solid #e5e7eb !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-content table.shop_table tbody tr:last-child td {
+    border-bottom: none !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-content table.shop_table tbody tr:hover td {
+    background-color: #fcfcfd !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-content table.shop_table td.woocommerce-orders-table__cell-order-number a,
+body.woocommerce-account .woocommerce-MyAccount-content table.shop_table td.product-name a {
+    text-decoration: none !important;
+    color: #111827 !important;
+    font-weight: 700 !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-content table.shop_table td.woocommerce-orders-table__cell-order-number a {
+    display: inline-block !important;
+    background-color: #f1f5f9 !important;
+    padding: 4px 10px !important;
+    border-radius: 6px !important;
+    transition: background-color 0.2s ease, color 0.2s ease !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-content table.shop_table td.woocommerce-orders-table__cell-order-number a:hover {
+    background-color: #fee2e2 !important;
+    color: #e60000 !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-content table.shop_table td.woocommerce-orders-table__cell-order-actions,
+body.woocommerce-account .woocommerce-MyAccount-content table.shop_table th.woocommerce-orders-table__header-order-actions {
+    text-align: right !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-content table.shop_table .woocommerce-orders-table__cell-order-actions .button {
+    padding: 8px 16px !important;
+    min-height: 36px !important;
+    font-size: 13px !important;
+    text-decoration: none !important;
+}
+
+/* 6. Вкладка "Адреса" — две ровные карточки одинаковой высоты */
+body.woocommerce-account .woocommerce-Addresses.addresses {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+    align-items: stretch !important;
+    margin-top: 18px !important;
+}
+
+body.woocommerce-account .woocommerce-Addresses.addresses::before,
+body.woocommerce-account .woocommerce-Addresses.addresses::after {
+    display: none !important;
+}
+
+body.woocommerce-account .woocommerce-Addresses .woocommerce-Address {
+    float: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    background-color: #f8fafc !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 12px !important;
+    padding: 20px 22px !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+body.woocommerce-account .woocommerce-Address-title {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    flex-wrap: wrap !important;
+    margin: 0 0 14px 0 !important;
+    padding: 0 0 12px 0 !important;
+    border-bottom: 1px solid #e5e7eb !important;
+}
+
+body.woocommerce-account .woocommerce-Address-title::before,
+body.woocommerce-account .woocommerce-Address-title::after {
+    display: none !important;
+}
+
+body.woocommerce-account .woocommerce-Address-title h2,
+body.woocommerce-account .woocommerce-Address-title h3 {
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    color: #111827 !important;
+    margin: 0 !important;
+}
+
+body.woocommerce-account .woocommerce-Address-title a.edit {
+    float: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 6px 12px !important;
+    border-radius: 7px !important;
+    background-color: #ffffff !important;
+    border: 1px solid #d1d5db !important;
+    color: #e60000 !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    transition: all 0.2s ease !important;
+}
+
+body.woocommerce-account .woocommerce-Address-title a.edit:hover {
+    background-color: #e60000 !important;
+    border-color: #e60000 !important;
+    color: #ffffff !important;
+}
+
+body.woocommerce-account .woocommerce-Address address {
+    font-style: normal !important;
+    font-size: 14.5px !important;
+    line-height: 1.7 !important;
+    color: #374151 !important;
+    margin: 0 !important;
+}
+
+/* 7. Вкладка "Анкета" (Смена пароля) и форма редактирования адреса */
+body.woocommerce-account .woocommerce-MyAccount-content form .form-row {
+    margin: 0 0 16px 0 !important;
+    padding: 0 !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-content form .form-row-first,
+body.woocommerce-account .woocommerce-MyAccount-content form .form-row-last {
+    width: 48.5% !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-content form label {
+    display: block !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    color: #1f2937 !important;
+    margin-bottom: 6px !important;
+    line-height: 1.35 !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-content form label .required {
+    color: #e60000 !important;
+    text-decoration: none !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-content form input.input-text,
+body.woocommerce-account .woocommerce-MyAccount-content form select,
+body.woocommerce-account .woocommerce-MyAccount-content form .select2-container .select2-selection--single {
+    width: 100% !important;
+    height: 44px !important;
+    padding: 0 14px !important;
+    background-color: #f9fafb !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 8px !important;
+    font-size: 14px !important;
+    color: #111827 !important;
+    box-sizing: border-box !important;
+    box-shadow: none !important;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-content form .select2-container .select2-selection--single {
+    display: flex !important;
+    align-items: center !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-content form input.input-text:focus,
+body.woocommerce-account .woocommerce-MyAccount-content form select:focus {
+    background-color: #ffffff !important;
+    border-color: #e60000 !important;
+    box-shadow: 0 0 0 3px rgba(230, 0, 0, 0.1) !important;
+    outline: none !important;
+}
+
+/* Подсказка под полем "Отображаемое имя" без курсива */
+body.woocommerce-account .woocommerce-MyAccount-content form span > em {
+    display: block !important;
+    margin-top: 6px !important;
+    font-style: normal !important;
+    font-size: 12.5px !important;
+    color: #6b7280 !important;
+}
+
+/* Блок "Смена пароля" как отдельная аккуратная карточка */
+body.woocommerce-account .woocommerce-MyAccount-content form fieldset {
+    margin: 26px 0 22px 0 !important;
+    padding: 20px 22px 8px 22px !important;
+    background-color: #f8fafc !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 12px !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-content form fieldset legend {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    color: #111827 !important;
+    background-color: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 8px !important;
+    padding: 5px 14px !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-content form fieldset input.input-text {
+    background-color: #ffffff !important;
+}
+
+body.woocommerce-account .woocommerce-MyAccount-content form button[name="save_account_details"],
+body.woocommerce-account .woocommerce-MyAccount-content form button[name="save_address"] {
+    padding: 12px 26px !important;
+    min-height: 44px !important;
+    font-size: 14.5px !important;
+    margin-top: 4px !important;
+}
+
+/* 8. Адаптивность для планшетов и телефонов */
+@media (max-width: 900px) {
+    body.woocommerce-account.logged-in .woocommerce {
+        grid-template-columns: 1fr !important;
+        gap: 18px !important;
+    }
+    body.woocommerce-account .woocommerce-MyAccount-content {
+        padding: 20px 18px !important;
+    }
+}
+
+@media (max-width: 767px) {
+    body.woocommerce-account .woocommerce-Addresses.addresses {
+        grid-template-columns: 1fr !important;
+    }
+    body.woocommerce-account .woocommerce-MyAccount-content form .form-row-first,
+    body.woocommerce-account .woocommerce-MyAccount-content form .form-row-last {
+        width: 100% !important;
+        float: none !important;
+    }
+}
+
+/* Убираем иконки у кнопок в меню "Мой аккаунт" */
+body.woocommerce-account .woocommerce-MyAccount-navigation ul li a::before {
+    display: none !important;
+    content: none !important;
+}
+
+/* Убираем 3 точки (разделитель) под кнопкой "Вернуться в магазин" в пустой корзине */
+.wp-block-woocommerce-empty-cart-block hr.wp-block-separator,
+.wc-block-cart hr.wp-block-separator,
+.woocommerce-cart hr.wp-block-separator.is-style-dots {
+    display: none !important;
+}
