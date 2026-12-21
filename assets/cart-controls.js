@@ -41,7 +41,6 @@
                     return ctx.addToCartText;
                 }
             } catch (e) {
-                // ignore malformed JSON
             }
         }
         return (btn && btn.getAttribute('data-default-text')) || 'В корзину';
@@ -57,6 +56,7 @@
         return match ? parseInt(match[1], 10) : 0;
     }
 
+    // Создаём блок - 1 + и кнопку Корзина
     function buildControls(productId, qty) {
         var container = document.createElement('div');
         container.className = 'technoshop-cart-controls';
@@ -96,6 +96,7 @@
         return container;
     }
 
+    // Переключаем состояние кнопки товара в зависимости от количества в корзине
     function renderWrapperState(wrapper, qty) {
         var btn = wrapper.querySelector('.wc-block-components-product-button__button, .add_to_cart_button');
         if (!isAjaxCartButton(btn)) {
@@ -194,6 +195,7 @@
         });
     }
 
+    // Отправляем новое количество на сервер через AJAX
     function updateProductQuantity(productId, newQty) {
         if (!data.ajaxUrl || pendingProducts[productId]) {
             return;
@@ -258,6 +260,7 @@
         }
     }
 
+    // Следим за перерисовкой кнопок в блоках WooCommerce
     function observeBlockButtons() {
         if (typeof MutationObserver === 'undefined') {
             return;
@@ -279,7 +282,6 @@
                     return;
                 }
 
-                // Keep "В корзину" text if WooCommerce Interactivity API tries to re-render stale "1 в корзине" after removal
                 if (wrapper.dataset.technoshopReset === '1' && !wrapper.classList.contains('technoshop-in-cart')) {
                     var btn = wrapper.querySelector('.wc-block-components-product-button__button');
                     var span = btn ? btn.querySelector('span') : null;
@@ -309,6 +311,7 @@
         });
     }
 
+    // Обработка кликов по плюсу и минусу
     function bindDelegatedEvents() {
         document.addEventListener('click', function (e) {
             var minusBtn = e.target.closest('.technoshop-qty-minus');

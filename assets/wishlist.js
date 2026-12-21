@@ -4,6 +4,7 @@
     var STORAGE_KEY = 'technoshop_wishlist_ids';
     var data = window.technoshopWishlistData || {};
 
+    // Список ID товаров в избранном из localStorage
     function getIds() {
         try {
             var raw = localStorage.getItem(STORAGE_KEY);
@@ -18,10 +19,10 @@
         try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
         } catch (e) {
-            // ignore storage errors
         }
     }
 
+    // Добавление или удаление товара из избранного
     function toggleId(productId) {
         var ids = getIds();
         var idx = ids.indexOf(productId);
@@ -48,6 +49,7 @@
         return 0;
     }
 
+    // Добавляем иконку сердечка на карточки товаров
     function injectCardButtons() {
         var cards = document.querySelectorAll(
             '.wp-block-woocommerce-product-collection .wc-block-product, .woocommerce ul.products li.product'
@@ -123,6 +125,7 @@
         });
     }
 
+    // Отрисовка страницы Избранное
     function renderWishlistPage() {
         var container = document.getElementById('technoshop-wishlist-page');
         if (!container || !data.ajaxUrl) {
@@ -178,6 +181,7 @@
         return n + ' товаров';
     }
 
+    // Кнопка В избранное и счётчик товаров на странице корзины
     function enhanceCartPage() {
         var totalsTitle = document.querySelector('.wp-block-woocommerce-cart-totals-block .wc-block-cart__totals-title');
         if (totalsTitle) {
@@ -215,7 +219,6 @@
                 return;
             }
 
-            // Берём ID товара из класса/ссылки или атрибута, если есть
             var productId = 0;
             var idMatch = row.innerHTML.match(/data-product_id="(\d+)"/);
             if (idMatch) {

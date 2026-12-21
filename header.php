@@ -136,18 +136,6 @@ if ( !class_exists( 'WooCommerce' ) && $best_shop_header_layout === 'woocommerce
           <?php if(best_shop_get_setting('menu_layout') === 'default' ) { ?>
           <div class="header-left">
             <div class="technoshop-header-info">
-              <div class="technoshop-header-badges">
-                <div class="technoshop-header-badge">
-                  <span class="technoshop-header-badge-icon" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-                  </span>
-                  <div class="technoshop-header-badge-text">
-                    <strong>Гарантия 1 год</strong>
-                    <span>официальный сервис</span>
-                  </div>
-                </div>
-              </div>
-
               <div class="technoshop-header-location">
                 <span class="technoshop-header-loc-icon" aria-hidden="true">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -196,18 +184,6 @@ if ( !class_exists( 'WooCommerce' ) && $best_shop_header_layout === 'woocommerce
         <div class="nav-wrap">
           <div class="header-left">
             <div class="technoshop-header-info">
-              <div class="technoshop-header-badges">
-                <div class="technoshop-header-badge">
-                  <span class="technoshop-header-badge-icon" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-                  </span>
-                  <div class="technoshop-header-badge-text">
-                    <strong>Гарантия 1 год</strong>
-                    <span>официальный сервис</span>
-                  </div>
-                </div>
-              </div>
-
               <div class="technoshop-header-location">
                 <span class="technoshop-header-loc-icon" aria-hidden="true">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -248,6 +224,20 @@ if ( !class_exists( 'WooCommerce' ) && $best_shop_header_layout === 'woocommerce
    * Mobile navigation
    */
   best_shop_mobile_navigation();
+  ?>
+  <div class="technoshop-mobile-contacts-bar">
+    <div class="container technoshop-mobile-contacts-inner">
+      <span class="technoshop-mobile-addr">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>г. Москва, ул. Ленина, 15</span>
+      </span>
+      <a class="technoshop-mobile-phone" href="tel:+78005553535">
+        <span class="technoshop-header-status-dot" aria-hidden="true"></span>
+        <span>8 (800) 555-35-35</span>
+      </a>
+    </div>
+  </div>
+  <?php
 
 
   if ( class_exists( 'WooCommerce' ) && $best_shop_header_layout === 'woocommerce-bar' ) {

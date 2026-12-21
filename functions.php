@@ -1,11 +1,8 @@
-
 <?php
-  // Exit if accessed directly
   if ( !defined( 'ABSPATH' ) )exit;
 
-
-	
-  function technoshop_settings( $values ) {
+// Базовые настройки дочерней темы (цвета, шрифты, сайдбары)
+function technoshop_settings( $values ) {
 
     $values[ 'primary_color' ] = '#E80505';
     $values[ 'secondary_color' ] = '#ffdc00';
@@ -36,8 +33,7 @@
     $values[ 'topbar_bg_color' ] = '#e83535';
     $values[ 'topbar_text_color' ] = '#e7e7e7';
 
-
-    $values[ 'footer_text_color' ] = '#000000';
+$values[ 'footer_text_color' ] = '#000000';
     $values[ 'footer_color' ] = '#F4F4F4';
     $values[ 'footer_link' ] = 'https://gradientthemes.com/';
     $values[ 'footer_copyright' ] = esc_html__( 'A theme by Damir Gutov', "technoshop" );
@@ -51,15 +47,10 @@
 
   }
 
+add_filter( 'best_shop_settings', 'technoshop_settings' );
 
-  add_filter( 'best_shop_settings', 'technoshop_settings' );
-
-
-  /*
-   * Add default header image
-   */
-
-  function technoshop_header_style() {
+// Поддержка шапки и RSS-ленты
+function technoshop_header_style() {
     add_theme_support(
       'custom-header',
       apply_filters(
@@ -79,10 +70,7 @@
 
   add_action( 'after_setup_theme', 'technoshop_header_style' );
 
-
-  //  PARENT ACTION
-
-  if ( !function_exists( 'technoshop_cfg_locale_css' ) ):
+if ( !function_exists( 'technoshop_cfg_locale_css' ) ):
     function technoshop_cfg_locale_css( $uri ) {
       if ( empty( $uri ) && is_rtl() && file_exists( get_template_directory() . '/rtl.css' ) )
         $uri = get_template_directory_uri() . '/rtl.css';
@@ -100,7 +88,18 @@
 
   add_action( 'wp_enqueue_scripts', 'technoshop_cfg_parent_css', 10 );
 
-  // Add prealoder js
+// Сброс кэша style.css по времени изменения файла
+function technoshop_bust_child_style_cache( $src ) {
+    $child_uri  = get_stylesheet_directory_uri() . '/style.css';
+    $child_path = get_stylesheet_directory() . '/style.css';
+    if ( false !== strpos( $src, $child_uri ) && file_exists( $child_path ) ) {
+      $src = add_query_arg( 'ver', (string) filemtime( $child_path ), remove_query_arg( 'ver', $src ) );
+    }
+    return $src;
+  }
+  add_filter( 'style_loader_src', 'technoshop_bust_child_style_cache', 20 );
+
+  // Подключение скриптов слайдера и счётчика корзины
   function technoshop_custom_scripts() {
     wp_enqueue_script( "technoshop", get_stylesheet_directory_uri() . '/assests/preloader.js', array( 'jquery' ), '', true );
 
@@ -139,12 +138,8 @@
 
   add_action( 'wp_enqueue_scripts', 'technoshop_custom_scripts' );
 
-  /**
-   * Build a map of product_id => quantity currently in the WooCommerce cart.
-   *
-   * @return array<int, int>
-   */
-  function technoshop_get_cart_items_map() {
+// Карта товаров в корзине (id => количество)
+function technoshop_get_cart_items_map() {
     $items = array();
     if ( function_exists( 'WC' ) && WC()->cart ) {
       foreach ( WC()->cart->get_cart() as $cart_item ) {
@@ -158,10 +153,7 @@
     return $items;
   }
 
-  /**
-   * AJAX handler for updating product quantity from product cards.
-   */
-  function technoshop_ajax_update_cart_qty() {
+function technoshop_ajax_update_cart_qty() {
     check_ajax_referer( 'technoshop_cart_nonce', 'nonce' );
 
     if ( ! function_exists( 'WC' ) || ! WC()->cart ) {
@@ -219,14 +211,8 @@
   add_action( 'wp_ajax_technoshop_update_cart_qty', 'technoshop_ajax_update_cart_qty' );
   add_action( 'wp_ajax_nopriv_technoshop_update_cart_qty', 'technoshop_ajax_update_cart_qty' );
 
-  /**
-   * Build HTML for the quantity stepper + "Корзина →" button.
-   *
-   * @param int $product_id Product ID.
-   * @param int $qty        Current quantity in cart.
-   * @return string
-   */
-  function technoshop_render_cart_controls_html( $product_id, $qty ) {
+// Разметка переключателя количества и кнопки перехода в корзину
+function technoshop_render_cart_controls_html( $product_id, $qty ) {
     $cart_url = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : '/cart/';
     $arrow    = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3.333 8h9.334M8.667 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -246,14 +232,8 @@
     );
   }
 
-  /**
-   * Render cart controls on the server when product is already in cart (avoids flash on reload).
-   *
-   * @param string      $html    Add to cart link/block HTML.
-   * @param \WC_Product $product Product object.
-   * @return string
-   */
-  function technoshop_filter_loop_add_to_cart_link( $html, $product ) {
+// Показываем счётчик сразу, если товар уже в корзине
+function technoshop_filter_loop_add_to_cart_link( $html, $product ) {
     if ( ! $product instanceof \WC_Product ) {
       return $html;
     }
@@ -298,10 +278,8 @@
 
   add_filter( 'woocommerce_loop_add_to_cart_link', 'technoshop_filter_loop_add_to_cart_link', 20, 2 );
 
-  /**
-   * Use the custom TechnoShop logo everywhere a site logo is rendered.
-   */
-  function technoshop_custom_logo_html() {
+// Логотип сайта из папки темы
+function technoshop_custom_logo_html() {
     $logo_url = get_stylesheet_directory_uri() . '/assets/logo.svg';
     $home_url = esc_url( home_url( '/' ) );
     $alt      = esc_attr( get_bloginfo( 'name' ) ?: 'TechnoShop' );
@@ -317,25 +295,15 @@
   add_filter( 'has_custom_logo', '__return_true' );
   add_filter( 'get_custom_logo', 'technoshop_custom_logo_html' );
 
-  /**
-   * Override parent branding so the logo isn't duplicated by a second "TechnoShop" heading.
-   */
-  function best_shop_site_branding() {
+function best_shop_site_branding() {
     ?>
     <div class="site-branding" itemscope itemtype="https://schema.org/Organization">
-      <?php echo technoshop_custom_logo_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+      <?php echo technoshop_custom_logo_html(); ?>
     </div><!-- .site-branding -->
     <?php
   }
 
-  /**
-   * Shortcode [technoshop_slider] for promotional banner slider inside TechnoShop theme.
-   * Optional attribute: ids="12,15,18" (WordPress Media attachment IDs).
-   *
-   * @param array $atts Shortcode attributes.
-   * @return string
-   */
-  function technoshop_slider_shortcode( $atts ) {
+function technoshop_slider_shortcode( $atts ) {
     $atts = shortcode_atts(
       array(
         'ids' => '',
@@ -473,14 +441,8 @@
 
   add_shortcode( 'technoshop_slider', 'technoshop_slider_shortcode' );
 
-  /**
-   * Allow opening the local site both from PC (localhost) and from phone over LAN IP
-   * without redirecting the phone back to localhost.
-   *
-   * @param string $url Stored site/home URL.
-   * @return string
-   */
-  function technoshop_dynamic_host_url( $url ) {
+// Корректные ссылки при открытии сайта с телефона по локальному IP
+function technoshop_dynamic_host_url( $url ) {
     if ( ! empty( $_SERVER['HTTP_HOST'] ) ) {
       $scheme = is_ssl() ? 'https://' : 'http://';
       $host   = sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) );
@@ -492,14 +454,8 @@
   add_filter( 'option_home', 'technoshop_dynamic_host_url' );
   add_filter( 'option_siteurl', 'technoshop_dynamic_host_url' );
 
-  // END ENQUEUE PARENT ACTION
-
-  if ( !function_exists( 'technoshop_customize_register' ) ):
-    /**
-     * Add postMessage support for site title and description for the Theme Customizer.
-     *
-     * @param WP_Customize_Manager $wp_customize Theme Customizer object.
-     */
+if ( !function_exists( 'technoshop_customize_register' ) ):
+    
     function technoshop_customize_register( $wp_customize ) {
 
       $wp_customize->add_section(
@@ -514,8 +470,7 @@
         )
       );
 
-      /** Footer Copyright */
-      $wp_customize->add_setting(
+$wp_customize->add_setting(
         'subscription_shortcode',
         array(
           'default' => best_shop_default_settings( 'subscription_shortcode' ),
@@ -533,7 +488,6 @@
         )
       );
 
-      //preloader
       $wp_customize->add_section(
         'preloader_settings',
         array(
@@ -563,14 +517,11 @@
         )
       );
 
-
-    }
+}
   endif;
   add_action( 'customize_register', 'technoshop_customize_register' );
 
-/**
- * Найти URL страницы, на которой вставлен шорткод [technoshop_wishlist].
- */
+// Избранное
 function technoshop_get_wishlist_url() {
     $pages = get_pages();
     foreach ( $pages as $page ) {
@@ -581,9 +532,6 @@ function technoshop_get_wishlist_url() {
     return home_url( '/wishlist/' );
 }
 
-/**
- * Подключить скрипт избранного.
- */
 function technoshop_enqueue_wishlist_script() {
     if ( ! class_exists( 'WooCommerce' ) ) {
         return;
@@ -609,13 +557,12 @@ function technoshop_enqueue_wishlist_script() {
 }
 add_action( 'wp_enqueue_scripts', 'technoshop_enqueue_wishlist_script' );
 
-// Шорткод [technoshop_wishlist] для страницы "Избранное".
 function technoshop_wishlist_shortcode() {
     return '<div id="technoshop-wishlist-page" class="technoshop-wishlist-page"><p>Загрузка избранного...</p></div>';
 }
 add_shortcode( 'technoshop_wishlist', 'technoshop_wishlist_shortcode' );
 
-// AJAX: вернуть HTML карточек товаров по списку ID.
+// Загрузка карточек избранных товаров по AJAX
 function technoshop_ajax_get_wishlist_products() {
     if ( ! class_exists( 'WooCommerce' ) ) {
         wp_send_json_error();
@@ -639,13 +586,13 @@ function technoshop_ajax_get_wishlist_products() {
         <div class="technoshop-wishlist-card" data-product-id="<?php echo esc_attr( $product_id ); ?>">
             <button type="button" class="technoshop-wishlist-remove" data-product-id="<?php echo esc_attr( $product_id ); ?>" title="Удалить из избранного">&times;</button>
             <a class="technoshop-wishlist-thumb" href="<?php echo esc_url( $product->get_permalink() ); ?>">
-                <?php echo $product->get_image( 'woocommerce_thumbnail' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                <?php echo $product->get_image( 'woocommerce_thumbnail' ); ?>
             </a>
             <a class="technoshop-wishlist-title" href="<?php echo esc_url( $product->get_permalink() ); ?>">
                 <?php echo esc_html( $product->get_name() ); ?>
             </a>
             <div class="technoshop-wishlist-price">
-                <?php echo $product->get_price_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                <?php echo $product->get_price_html(); ?>
             </div>
             <a class="technoshop-wishlist-open" href="<?php echo esc_url( $product->get_permalink() ); ?>">Открыть товар</a>
         </div>
@@ -659,9 +606,7 @@ function technoshop_ajax_get_wishlist_products() {
 add_action( 'wp_ajax_technoshop_get_wishlist_products', 'technoshop_ajax_get_wishlist_products' );
 add_action( 'wp_ajax_nopriv_technoshop_get_wishlist_products', 'technoshop_ajax_get_wishlist_products' );
 
-/**
- * Показывать "Код товара" (ID) у товаров в корзине (работает и в блочной корзине).
- */
+// Вывод кода товара (артикула/ID) в корзине
 function technoshop_show_product_code_in_cart( $item_data, $cart_item ) {
     if ( ! empty( $cart_item['product_id'] ) ) {
         $product_id = absint( $cart_item['product_id'] );
@@ -677,9 +622,7 @@ function technoshop_show_product_code_in_cart( $item_data, $cart_item ) {
 }
 add_filter( 'woocommerce_get_item_data', 'technoshop_show_product_code_in_cart', 10, 2 );
 
-/**
- * Поиск товаров в шапке также по ID товара (коду) и артикулу (_sku).
- */
+// Поиск товаров по ID и артикулу (SKU)
 function technoshop_search_by_product_id_or_sku( $search, $query ) {
     global $wpdb;
 
@@ -718,12 +661,7 @@ function technoshop_search_by_product_id_or_sku( $search, $query ) {
 }
 add_filter( 'posts_search', 'technoshop_search_by_product_id_or_sku', 10, 2 );
 
-/**
- * Шорткод [technoshop_popular_categories] — 5 популярных категорий в одну строку.
- */
-/**
- * Шорткод [technoshop_popular_categories] — 5 популярных категорий в едином стиле.
- */
+// Блок популярных категорий на главной ([technoshop_popular_categories])
 function technoshop_popular_categories_shortcode() {
     $items = array(
         array(
@@ -833,15 +771,7 @@ function technoshop_popular_categories_shortcode() {
 }
 add_shortcode( 'technoshop_popular_categories', 'technoshop_popular_categories_shortcode' );
 
-/**
- * Recursively render <option> elements for product categories hierarchy.
- *
- * @param array<int, array<\WP_Term>> $children_map Map of parent_id => child terms.
- * @param int                         $parent_id    Current parent term ID.
- * @param int                         $depth        Current nesting depth.
- * @param int                         $current_id   Currently active category term ID.
- * @return string
- */
+// Рекурсивное дерево категорий для выпадающего списка
 function technoshop_build_category_options_tree( $children_map, $parent_id, $depth, $current_id ) {
     if ( empty( $children_map[ $parent_id ] ) ) {
         return '';
@@ -874,9 +804,7 @@ function technoshop_build_category_options_tree( $children_map, $parent_id, $dep
     return $html;
 }
 
-/**
- * Render the Category (product_cat) dropdown filter block in the WooCommerce sidebar.
- */
+// Фильтры каталога
 function technoshop_render_category_dropdown_filter() {
     static $rendered = false;
     if ( $rendered ) {
@@ -949,13 +877,7 @@ function technoshop_render_category_dropdown_filter() {
     echo '</section>';
 }
 
-/**
- * Check whether a WooCommerce attribute filter should be hidden (Color, Memory, Storage).
- *
- * @param string $attribute Attribute slug (without pa_).
- * @param string $title     Widget title.
- * @return bool
- */
+// Скрываем фильтры по цвету, памяти и хранилищу
 function technoshop_is_hidden_attribute_filter( $attribute, $title = '' ) {
     $raw      = trim( $attribute . ' ' . $title );
     $haystack = function_exists( 'mb_strtolower' ) ? mb_strtolower( $raw, 'UTF-8' ) : strtolower( $raw );
@@ -963,9 +885,7 @@ function technoshop_is_hidden_attribute_filter( $attribute, $title = '' ) {
     return (bool) preg_match( '/(цвет|color|colour|cvet|tsvet|память|memory|pamyat|ram|ozu|озу|хранилищ|storage|hranilish|rom|ssd|hdd|накопител)/u', $haystack );
 }
 
-/**
- * Insert Category dropdown right after Price Filter and hide Color, Memory, and Storage filters.
- */
+// Вставляем список категорий сразу после фильтра цены
 function technoshop_filter_sidebar_widgets_display( $instance, $widget, $args ) {
     if ( $widget instanceof \WC_Widget_Price_Filter ) {
         ob_start();
@@ -992,9 +912,7 @@ function technoshop_filter_sidebar_widgets_display( $instance, $widget, $args ) 
 }
 add_filter( 'widget_display_callback', 'technoshop_filter_sidebar_widgets_display', 20, 3 );
 
-/**
- * Translate "Your cart is empty" to Russian in WooCommerce Cart (both initial load and dynamic React updates).
- */
+// Перевод текста пустой корзины на русский
 function technoshop_translate_empty_cart_content( $content ) {
     if ( false !== stripos( $content, 'Your cart is' ) ) {
         $content = str_ireplace(
@@ -1038,3 +956,199 @@ function technoshop_translate_empty_cart_dynamic_js() {
     <?php
 }
 add_action( 'wp_footer', 'technoshop_translate_empty_cart_dynamic_js', 30 );
+
+// Мобильное меню
+function technoshop_render_mobile_drawer_menu() {
+    $home_url     = home_url( '/' );
+    $shop_url     = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : $home_url;
+    $cart_url     = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/cart/' );
+    $account_url  = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : home_url( '/my-account/' );
+    $wishlist_url = function_exists( 'technoshop_get_wishlist_url' ) ? technoshop_get_wishlist_url() : home_url( '/wishlist/' );
+
+    $cats_html = '';
+    if ( taxonomy_exists( 'product_cat' ) ) {
+        $terms = get_terms(
+            array(
+                'taxonomy'   => 'product_cat',
+                'hide_empty' => true,
+                'parent'     => 0,
+                'orderby'    => 'name',
+                'order'      => 'ASC',
+            )
+        );
+
+        if ( ! is_wp_error( $terms ) && ! empty( $terms ) ) {
+            foreach ( $terms as $term ) {
+                $slug_lower = strtolower( (string) $term->slug );
+                $name_lower = function_exists( 'mb_strtolower' ) ? mb_strtolower( (string) $term->name, 'UTF-8' ) : strtolower( (string) $term->name );
+                if ( 'uncategorized' === $slug_lower || 'misc' === $slug_lower || 'misc' === $name_lower ) {
+                    continue;
+                }
+
+                $link = get_term_link( $term );
+                if ( is_wp_error( $link ) ) {
+                    continue;
+                }
+
+                $cats_html .= sprintf(
+                    '<li><a href="%1$s"><span>%2$s</span><span class="ts-mob-cat-count">%3$d</span></a></li>',
+                    esc_url( $link ),
+                    esc_html( $term->name ),
+                    absint( $term->count )
+                );
+            }
+        }
+    }
+    ?>
+    <template id="technoshop-mobile-drawer-tpl">
+        <div class="technoshop-mobile-drawer">
+            <div class="ts-mob-section">
+                <div class="ts-mob-heading">Навигация</div>
+                <ul class="ts-mob-list">
+                    <li><a href="<?php echo esc_url( $home_url ); ?>">Главная</a></li>
+                    <li><a href="<?php echo esc_url( $shop_url ); ?>">Каталог товаров</a></li>
+                    <li><a href="<?php echo esc_url( $wishlist_url ); ?>">Избранное</a></li>
+                    <li><a href="<?php echo esc_url( $cart_url ); ?>">Корзина</a></li>
+                    <li><a href="<?php echo esc_url( $account_url ); ?>">Мой аккаунт</a></li>
+                </ul>
+            </div>
+
+            <?php if ( '' !== $cats_html ) : ?>
+            <div class="ts-mob-section">
+                <div class="ts-mob-heading">Категории каталога</div>
+                <ul class="ts-mob-list ts-mob-cats">
+                    <?php echo $cats_html; ?>
+                </ul>
+            </div>
+            <?php endif; ?>
+        </div>
+    </template>
+    <script>
+    (function () {
+        function injectMobileDrawer() {
+            var tpl = document.getElementById('technoshop-mobile-drawer-tpl');
+            if (!tpl || document.querySelector('.technoshop-mobile-drawer')) {
+                return;
+            }
+            var closeBtn = document.querySelector('header button.close, .mobile-header button.close, .main-menu-modal button.close');
+            var target =
+                document.querySelector('.main-menu-modal .mobile-menu') ||
+                document.querySelector('.mobile-menu-wrapper .mobile-menu') ||
+                document.querySelector('.main-menu-modal') ||
+                document.querySelector('#mobile-site-navigation') ||
+                document.querySelector('.mobile-navigation') ||
+                (closeBtn ? closeBtn.parentElement : null);
+
+            if (target) {
+                target.appendChild(tpl.content.cloneNode(true));
+            }
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', injectMobileDrawer);
+        } else {
+            injectMobileDrawer();
+        }
+    })();
+    </script>
+    <?php
+}
+add_action( 'wp_footer', 'technoshop_render_mobile_drawer_menu', 25 );
+
+// Убираем вкладку Детали на странице товара
+function technoshop_remove_product_details_tab( $tabs ) {
+    unset( $tabs['additional_information'] );
+    return $tabs;
+}
+add_filter( 'woocommerce_product_tabs', 'technoshop_remove_product_details_tab', 98 );
+
+// Убираем вкладку Загрузки из личного кабинета
+function technoshop_remove_downloads_account_tab( $items ) {
+    unset( $items['downloads'] );
+    return $items;
+}
+add_filter( 'woocommerce_account_menu_items', 'technoshop_remove_downloads_account_tab', 20 );
+
+// Оставляем сортировку только по умолчанию и по цене
+function technoshop_custom_catalog_orderby( $options ) {
+    return array(
+        'menu_order' => __( 'По умолчанию', 'technoshop' ),
+        'price'      => __( 'Цена: по возрастанию', 'technoshop' ),
+        'price-desc' => __( 'Цена: по убыванию', 'technoshop' ),
+    );
+}
+add_filter( 'woocommerce_catalog_orderby', 'technoshop_custom_catalog_orderby', 20 );
+
+// Скрываем уведомление о подтверждении почты в заказах
+function technoshop_hide_orders_verify_email_banner() {
+    if ( ! function_exists( 'is_account_page' ) || ! is_account_page() ) {
+        return;
+    }
+    ?>
+    <script>
+    (function () {
+        function hideVerifyBanner() {
+            document.querySelectorAll('.woocommerce-MyAccount-content .woocommerce-info, .woocommerce-MyAccount-content .wc-block-components-notice-banner').forEach(function (el) {
+                var txt = (el.textContent || '');
+                if (/Подтвердите адрес электронной почты|Подтвердить адрес эл\. почты|verify your email/i.test(txt)) {
+                    el.style.setProperty('display', 'none', 'important');
+                }
+            });
+        }
+        hideVerifyBanner();
+        if (typeof MutationObserver !== 'undefined') {
+            new MutationObserver(hideVerifyBanner).observe(document.body, { childList: true, subtree: true });
+        }
+    })();
+    </script>
+    <?php
+}
+add_action( 'wp_footer', 'technoshop_hide_orders_verify_email_banner', 30 );
+
+function technoshop_fix_checkout_create_account_label() {
+    ?>
+    <script>
+    (function () {
+        function fixCheckoutUI() {
+            var checkout = document.querySelector('.wc-block-checkout, .wp-block-woocommerce-checkout');
+            if (!checkout) {
+                return;
+            }
+
+            var labels = checkout.querySelectorAll('.wc-block-checkout__create-account .wc-block-components-checkbox__label, .wc-block-components-checkbox__label');
+            labels.forEach(function (el) {
+                if (el.querySelector('input')) {
+                    return;
+                }
+                var text = (el.textContent || '').trim();
+                if (/^Создать уч[её]тную запись в$/i.test(text)) {
+                    el.textContent = 'Создать учётную запись в TechnoShop';
+                }
+            });
+
+            if (window.innerWidth <= 919) {
+                var summaryBlocks = checkout.querySelectorAll('.wp-block-woocommerce-checkout-order-summary-block');
+                if (summaryBlocks.length > 1) {
+                    for (var i = 1; i < summaryBlocks.length; i++) {
+                        summaryBlocks[i].style.display = 'none';
+                    }
+                } else {
+                    var summaryInner = checkout.querySelectorAll('.wc-block-components-order-summary');
+                    if (summaryInner.length > 1) {
+                        for (var j = 1; j < summaryInner.length; j++) {
+                            var parentBlock = summaryInner[j].closest('.wc-block-components-totals-wrapper') || summaryInner[j];
+                            parentBlock.style.display = 'none';
+                        }
+                    }
+                }
+            }
+        }
+        fixCheckoutUI();
+        if (typeof MutationObserver !== 'undefined') {
+            new MutationObserver(fixCheckoutUI).observe(document.body, { childList: true, subtree: true });
+        }
+        window.addEventListener('resize', fixCheckoutUI);
+    })();
+    </script>
+    <?php
+}
+add_action( 'wp_footer', 'technoshop_fix_checkout_create_account_label', 30 );

@@ -1,6 +1,7 @@
 (function () {
     'use strict';
 
+    // Убираем внешний белый фон у фото товара через заливку с краёв
     function removeWhiteBackgroundFromImage(img) {
         if (!img || img.dataset.bgProcessed === '1') {
             return;
@@ -168,10 +169,10 @@
             img.classList.add('is-cutout');
             img.src = cutoutUrl;
         } catch (e) {
-            // Fallback to CSS mix-blend-mode: multiply
         }
     }
 
+    // Запускаем обработку всех картинок слайдера
     function processSlideImages(root) {
         var images = (root || document).querySelectorAll('.technoshop-slide-product-img');
         images.forEach(function (img) {
@@ -186,6 +187,7 @@
         });
     }
 
+    // Инициализация стрелок, точек и автопрокрутки
     function initSlider(slider) {
         processSlideImages(slider);
 

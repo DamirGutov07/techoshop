@@ -76,7 +76,6 @@ $social_links = best_shop_get_setting( 'social_links' );
 
 	  
 	  <div class="container footer-info" style="text-align: center; padding: 20px 0;">
-			<!-- Ваш собственный текст -->
 			<p style="margin: 0; color: #777; font-size: 14px;">
 				&copy; <?php echo date('Y'); ?> <strong>TechnoShop</strong>. Все права защищены. <br>
 				Сделано в рамках учебной практики.
