@@ -5,7 +5,7 @@ Description: Дочерняя тема для интернет-магазина 
 Author: Дамир Гутов
 Author URI: http://ваш-сайт.ru
 Template: best-shop
-Version: 1.0.16
+Version: 1.0.17
 Text Domain: technoshop
 */
 
@@ -4137,4 +4137,12 @@ table.wc-block-cart-items .wc-block-cart-items__row .wc-block-cart-item__image i
         font-size: 14px !important;
         border-radius: 8px !important;
     }
+}
+
+/* На странице товара переносим метку "Распродажа" в левый верхний угол фото, чтобы не перекрывала название */
+body.single-product div.product > span.onsale {
+    left: 12px !important;
+    right: auto !important;
+    top: 12px !important;
+    z-index: 10 !important;
 }
